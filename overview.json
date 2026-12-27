@@ -1,0 +1,44 @@
+{
+ "context": "[Cheng and Wu](source:chengwu) in 1970 and [Krisner and Troy](source:kt) study scalar aging springs. The latter treat the law \\(e^{-\\varepsilon t^p}\\) and ask about systems. [Long](source:long) establishes an escape criterion and a variational count of returns for systems. This paper turns the stiff and soft directions of a planar spring without changing either stiffness. For springs that weaken as \\(1/t^2\\) with a fixed stiffness ratio, and in every direction, it finds the exact limit to how much turning can prevent returns.",
+ "figure": {
+  "title": "Find the ceiling by hand",
+  "text": "Choose a stiffness ratio and a turning speed for a spring that weakens as \\(1/t^2\\). The highest threshold is \\(27/64\\), at the ratio \\(9:1\\) and the greatest speed that a spring weakening in every direction allows."
+ },
+ "results": [
+  [
+   "thm:opt",
+   "For planar springs with a fixed ratio and the inverse-square law, weakening in every direction."
+  ],
+  [
+   "cor:ceiling",
+   "Over all fixed ratios, for the same springs."
+  ],
+  [
+   "prop:reversal",
+   "For the inverse-square law at the ratio 9:1 and the greatest speed, for couplings up to 9/4."
+  ]
+ ],
+ "matters": [
+  "The same equation describes light in a glass rod, a quantum particle on a half-line and neighboring geodesics in space. The theorems concern two-component systems of this form in which the coefficient never increases and its axes turn."
+ ],
+ "sources": {
+  "chengwu": {
+   "url": "https://doi.org/10.1002/sapm1970492183",
+   "title": "An aging spring",
+   "citation": "H. Cheng and T. T. Wu, Stud. Appl. Math. 49 (1970), 183–185",
+   "text": "Scalar aging."
+  },
+  "kt": {
+   "url": "https://doi.org/10.3934/dcds.2025102",
+   "title": "New insights into the behavior of the classic aging spring problem",
+   "citation": "E. V. Krisner and W. C. Troy, Discrete Contin. Dyn. Syst. 46 (2026), 331–347",
+   "text": "Scalar springs with stretched-exponential aging. Page 340 asks about systems."
+  },
+  "long": {
+   "url": "https://hexagonmath.org/2612.07726v2",
+   "title": "Escape and limiting speed in systems of aging springs",
+   "citation": "C. D. Long, Hexagon preprint 2612.07726v2 (2026)",
+   "text": "Escape criterion and variational count of returns for systems."
+  }
+ }
+}

@@ -1,0 +1,25 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.75cm},returns axis]
+\nextgroupplot[title={(a) Why the endpoints are clamped},xlabel={Rescaled log-time position $s$},
+ xmin=-.05,xmax=1.05,ymin=-.74,ymax=1.19,ytick={0,1},xtick={0,.5,1},xticklabels={0,0.5,1}]
+\draw[secondary,thin] (axis cs:-.05,0)--(axis cs:1.05,0);
+\draw[secondary,line width=1.2pt] (axis cs:0,-.24)--(axis cs:0,.92) (axis cs:1,-.24)--(axis cs:1,.92);
+\foreach \j in {-.12,.05,.22,.39,.56,.73,.90}{
+ \edef\wall{\noexpand\draw[secondary,thin] (axis cs:0,\j)--(axis cs:-.036,\j-.11) (axis cs:1,\j)--(axis cs:1.036,\j-.11);}\wall}
+\addplot[fixed] table[x=s,y=f] {figures/data/beam-mode.dat};
+\addlegendentry{$f$: first beam mode}
+\addplot[turning] table[x=s,y=df] {figures/data/beam-mode.dat};
+\addlegendentry{$f'$: derivative (rescaled)}
+\nextgroupplot[title={(b) A different law at the critical speed},xlabel={Coupling excess $g-G(\beta)$},ylabel={Returns per unit log time},
+ xmode=log,ymode=log,xmin=8e-9,xmax=1.3e-2,ymin=2e-5,ymax=.2,xtick={1e-8,1e-6,1e-4,1e-2},ytick={1e-4,1e-3,1e-2,1e-1},
+ legend columns=2]
+\addplot[fixed] table[x=excess,y=fixed] {figures/data/beam-onset.dat};
+\addlegendentry{Fixed axes}
+\addplot[ochre,line width=1pt,dash pattern=on 5pt off 1.5pt on 1pt off 1.5pt] table[x=excess,y=optimal] {figures/data/beam-onset.dat};
+\addlegendentry{Optimal speed}
+\addplot[red,densely dashed,line width=1pt] table[x=excess,y=limit] {figures/data/beam-onset.dat};
+\addlegendentry{Fourth-root limit}
+\addplot[only marks,mark=*,mark size=1.6pt,red,mark options={fill=white}] table[x=excess,y=critical] {figures/data/beam-critical.dat};
+\addlegendentry{Critical speed (exact)}
+\end{groupplot}
+\end{tikzpicture}

@@ -1,0 +1,521 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,pgfplots}
+\usetikzlibrary{arrows.meta,calc}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Turning a spring's axes to prevent every return},
+ pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to Rotation and Returns in an Aging Spring: The sharp 27/64 threshold and a reversal above it}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont
+ \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+ \setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/rotation-and-returns}{\mono{github.com/tavisrudd/rotation-and-returns}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/7}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+% The argument is the height of the drawing in cm.
+\newenvironment{fig}[1]{\par\vspace{7pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12.6,#1);}
+ {\end{tikzpicture}\par\vspace{6pt}\raggedright}
+% Fixed axes are solid and blue, turning axes dashed and red, as in the paper.
+\tikzset{fixed/.style={blue,line width=1.2pt},turning/.style={red,line width=1.2pt,dash pattern=on 4pt off 1.8pt},
+ stiffaxis/.style={gold,line width=.9pt,densely dashed},spring/.style={blue,line width=1.1pt,fill=blue!7}}
+\pgfplotsset{plate axis/.style={scale only axis,axis lines=left,axis line style={-,secondary},
+  tick style={secondary,thin},major tick length=2.5pt,tick align=outside,minor tick num=0,
+  label style={font=\sizeat{10.5}{12.6}},tick label style={font=\sizeat{10.5}{12.6}}}}
+\newcommand{\data}{../figures/data}
+% \spring{x}{y}{angle}{long half-axis}: half-axes 3:1, the square roots of the stiffnesses.
+\newcommand{\spring}[4]{\begin{scope}[shift={(#1,#2)},rotate=#3]
+ \draw[spring] (0,0) ellipse[x radius=#4,y radius=#4/3];
+ \draw[stiffaxis] (-1.28*#4,0)--(1.28*#4,0);
+ \fill[gold] (1.28*#4,0) circle(1.5pt);\end{scope}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+\mono{VISUAL GUIDE / AGING SPRING}\par
+\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Turning a spring’s axes\\to prevent every return\par}
+\vspace{15pt}
+{\sizeat{15}{19}A visual guide to the sharp 27/64 threshold\par}
+\vspace{32pt}
+{\sizeat{13}{16}Rotation and Returns in an Aging Spring:\\The sharp 27/64 threshold and a reversal above it\par}
+\vspace{11pt}
+\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[x=5.1cm,y=5.1cm,>=Stealth,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+\fill[blue!6] plot[smooth cycle] file {\data/cone-rim.dat};
+\draw[secondary,thin] plot[smooth cycle] file {\data/cone-rim.dat};
+\draw[secondary] plot file {\data/cone-edges.dat};
+\draw[secondary,densely dotted,semithick] (0,0)--(0,1.42) node[above,ink] {average stiffness};
+\draw[turning,line width=1.6pt] plot file {\data/cone-turning.dat};
+\draw[fixed,line width=1.6pt] plot file {\data/cone-fixed.dat};
+\fill[ink] (-0.430917,0.759239) circle (2.6pt);
+\node[anchor=north] at (0,-.02) {zero stiffness};
+\node[blue,anchor=east] at (-.66,.36) {fixed axes};
+\draw[blue,thin] (-.65,.36)--(-.21,.37);
+\node[red,anchor=west] at (.66,.42) {fastest turning};
+\draw[red,thin] (.65,.42)--(.105,.19);
+\end{tikzpicture}
+\par\vspace{10pt}\raggedright
+\captionline{Each point is the stiffness of a planar spring. Its height is the average of the
+stiff and soft values. Its distance from the dotted line is half their difference. Both springs weaken
+at the fixed ratio 9:1. One goes straight to the tip. The other circles as fast as a
+spring can while it weakens in every direction. Projected view, drawn from the exact curves.}
+\end{minipage}
+\vfill
+\hr\vspace{10pt}
+\repo\hfill\mono{A visual guide in seven plates}
+
+\plate{1}{THE PUZZLE}{Two springs share their stiffnesses, and one never brings the mass home}
+{A mass moves in the plane on a spring with a stiff and a soft direction. The stiffnesses fade as $1/t^2$ at the fixed ratio 9:1.}
+\begin{panel}
+\sub{Compare the springs moment by moment}{exact example}
+The stiffnesses are $0.42/t^2$ and $0.42/(9t^2)$. In the second row the stiff direction
+has turned through $(3/4)\log t$. Compare the two ellipses in any column.
+\begin{fig}{6.0}
+\node[blue,anchor=west] at (0,5.7) {fixed axes};
+\node[red,anchor=west] at (0,3.25) {turning axes};
+\foreach \n/\t in {0/1,1/4,2/16,3/64,4/256,5/{1024}}{
+ \pgfmathsetmacro\a{\n*.75*ln(4)*180/pi}
+ \spring{1.15+2.06*\n}{4.6}{0}{.75}
+ \spring{1.15+2.06*\n}{1.8}{\a}{.75}
+ \node[anchor=base] at (1.15+2.06*\n,.12) {$t=\t$};}
+\end{fig}
+\captionline{Half the width of an ellipse in a direction is proportional to the square root of the stiffness
+there. The dashed line with a dot is the stiff axis. Each column is enlarged by its own factor $t$, so the ellipses stay
+the same size on the page.}
+\medskip
+In each column the ellipses are congruent. No measurement of the two stiffnesses at one moment can
+tell the springs apart. Only the direction differs. Both springs weaken in every direction
+as time goes on. Plate 3 shows why that needs checking.
+\end{panel}\hfill
+\begin{panel}
+\sub{Give both masses the same push}{numerical evidence}
+Push from home at $t=1$ with unit speed, along the direction that is stiff at that moment.
+\begin{fig}{6.0}
+\begin{axis}[plate axis,at={(1.15cm,1.05cm)},anchor=south west,width=11cm,height=4.7cm,
+ xlabel={Time $t$, logarithmic scale},ylabel={Distance from home},
+ xmin=0,xmax=8.1,ymin=-4,ymax=125,ytick={0,50,100},
+ xtick={0,2.302585,4.60517,6.907755},xticklabels={1,10,100,{1{,}000}}]
+\draw[secondary,thin] (axis cs:0,0)--(axis cs:8.1,0);
+\addplot[turning] table[x=y,y=turning] {\data/motion-push.dat};
+\addplot[fixed] table[x=y,y=fixed] {\data/motion-push.dat};
+\fill[blue] (axis cs:7.619473,0) circle (2.4pt);
+\node[red,anchor=east] at (axis cs:4.55,95) {turning axes};
+\node[blue] at (axis cs:5.35,37) {fixed axes};
+\draw[blue,thin] (axis cs:7.619473,4)--(axis cs:7.5,54);
+\node[blue,anchor=south,align=center] at (axis cs:7.4,54) {home at\\$t\approx2{,}040$};
+\end{axis}
+\end{fig}
+\captionline{The solid curve is an exact formula. The dashed curve is computed in floating point and shows
+one push only.}
+\medskip
+With fixed axes the stiff coordinate is $x=\sqrt t\,\sin(\omega\log t)/\omega$ with
+$\omega=\sqrt{0.42-1/4}=\sqrt{0.17}$. It first vanishes at $\log t=\pi/\sqrt{0.17}$, and then again and again.
+
+\medskip
+With turning axes \emph{no} push ever brings the mass home. One curve cannot show that. It follows from
+Corollary~2.2, because $0.42<27/64$.
+\end{panel}
+\takeaway{The two stiffnesses do not decide whether the mass returns. The history of their directions matters.}
+
+\plate{2}{WHAT A RETURN IS}{A return is the moment when the ellipse of reached positions collapses}
+{Push from home at $t=1$ with unit speed in every direction at once. At each later time the masses lie on an ellipse. Here $g=0.42$ at 9:1.}
+\begin{panel}
+\sub{Follow three pushes on the ellipse}{exact example}
+Fixed axes, stiff direction horizontal. Divide the positions by $\sqrt t$ and watch the filled dot.
+\begin{fig}{5.6}
+\draw[secondary,thin] (.1,2.75)--(12.5,2.75);
+\foreach \n/\lab in {1/{(1/4)\log T_1},2/{(1/2)\log T_1},3/{(3/4)\log T_1},4/{\log T_1},5/{(5/4)\log T_1}}{
+ \pgfmathsetmacro\w{1.1*sin(45*\n)}
+ \begin{scope}[shift={({2.45*\n-1.05},2.75)}]
+ \draw[blue,line width=1.2pt,fill=blue!7] (0,0) ellipse[x radius={abs(\w)},y radius=1.75];
+ \fill[ink] (0,0) circle(1.3pt);
+ \draw[red,line width=.9pt] (0,0)--({\w},0);
+ \fill[red] ({\w},0) circle(2.8pt);
+ \fill[gold] ({\w*cos(50)-.08},{1.75*sin(50)-.08}) rectangle ++(.16,.16);
+ \draw[blue,line width=1pt,fill=white] (0,1.75) circle(2.5pt);
+ \node[anchor=base] at (0,-2.55) {$\lab$};
+ \end{scope}}
+\node[red] at (8.75,5.3) {the ellipse is a segment};
+\draw[red,thin] (8.75,5.08)--(8.75,4.72);
+\end{fig}
+\captionline{Pushes along the stiff axis (filled dot), the soft axis (open dot) and between them (square),
+at the printed values of $\log t$. Here $T_1\approx2{,}040$. The horizontal scale is the same throughout. The
+vertical scale is reset at each time to equal heights.}
+\medskip
+At $T_1$ the filled dot is home and the ellipse has no width. Afterwards the ellipse opens again with the filled
+dot on the other side. A linear map sends some unit push to home exactly when it flattens the circle.
+We call this a \emph{conjugate return}. Different returns may belong to different pushes.
+\end{panel}\hfill
+\begin{panel}
+\sub{Watch the short half-axis}{numerical evidence}
+The short half-axis is the distance from home for the best possible push, chosen anew at each time.
+A return is a zero of this curve.
+\begin{fig}{5.6}
+\begin{axis}[plate axis,at={(1.15cm,1.05cm)},anchor=south west,width=11cm,height=4.3cm,
+ xlabel={Time $t$, logarithmic scale},ylabel={Short half-axis$\,/\sqrt t$},
+ xmin=0,xmax=25,ymin=-.12,ymax=2.9,ytick={0,1,2},
+ xtick={0,4.60517,9.21034,13.815511,18.420681,23.025851},xticklabels={1,$10^2$,$10^4$,$10^6$,$10^8$,$10^{10}$}]
+\draw[secondary,thin] (axis cs:0,0)--(axis cs:25,0);
+\addplot[turning] table[x=y,y=turning] {\data/motion-nearest.dat};
+\addplot[fixed] table[x=y,y=fixed] {\data/motion-nearest.dat};
+\foreach \n in {1,2,3}{\edef\mark{\noexpand\fill[blue] (axis cs:{\n*7.619473},0) circle (2.4pt);}\mark}
+\end{axis}
+\node[red,anchor=west,fill=white,inner sep=1.5pt] at (3.0,5.1) {turning axes};
+\node[blue,anchor=west,fill=white,inner sep=1.5pt] at (5.35,1.75) {fixed axes};
+\end{fig}
+\captionline{The solid curve is $|\sin(\omega\log t)|/\omega$ with $\omega=\sqrt{0.17}$, exactly. The dashed curve is
+computed in floating point. It leaves the frame near $t=30$.}
+\medskip
+Fixed axes give zeros at $\log t=n\pi/\sqrt{0.17}$ for every $n\ge1$. With turning axes the curve stays above 2.9 from $t\approx30$ to $t=e^{25}$, the last time computed. A computation stops somewhere, so it cannot rule out a later zero.
+Corollary~2.2 does so for all time.
+\end{panel}
+\takeaway{To prevent every return, turning must keep the ellipse open at every later time.}
+
+\plate{3}{THE SPEED LIMIT}{Weakening in every direction sets a speed limit for turning}
+{The rule of the paper is that no direction may ever gain stiffness. A turning axis moves toward directions that were softer. How far can it go?}
+\begin{panel}
+\sub{Turn the smaller ellipse inside the larger}{exact example}
+Let the stiffnesses at 9:1 fade as $1/t^2$. From $t$ to $1.4\,t$ the ellipse shrinks by the factor $1.4$.
+No direction is stiffer at the later time exactly when the later ellipse stays inside the earlier one.
+\begin{fig}{3.7}
+\foreach \n/\a in {0/7,1/14.9006,2/27}{
+ \begin{scope}[shift={({2.05+4.25*\n},2.2)},x=1.9cm,y=1.9cm]
+ \fill[blue!7] (0,0) ellipse[x radius=1,y radius=1/3];
+ \begin{scope}
+  \clip (-1.1,-1) rectangle (1.1,1) (0,0) ellipse[x radius=1,y radius=1/3];
+  \fill[red!55,rotate=\a] (0,0) ellipse[x radius=1/1.4,y radius=1/4.2];
+ \end{scope}
+ \draw[fixed] (0,0) ellipse[x radius=1,y radius=1/3];
+ \draw[turning,rotate=\a] (0,0) ellipse[x radius=1/1.4,y radius=1/4.2];
+ \draw[gold,line width=.9pt,densely dashed] (0,0)--(1.05,0) (0,0)--(\a:1.05);
+ \end{scope}}
+\foreach \s in {-1,1}\fill[ink] ({6.3+\s*1.9*.5453},{2.2+\s*1.9*.2794}) circle(2.2pt);
+\node at (2.05,.75) {turned $7^\circ$};
+\node at (2.05,.25) {allowed};
+\node at (6.3,.75) {turned $14.9^\circ$};
+\node at (6.3,.25) {the limit: two contacts};
+\node[red] at (10.55,.75) {turned $27^\circ$};
+\node[red] at (10.55,.25) {stiffness added};
+\end{fig}
+\captionline{Half the width in a direction is the square root of the stiffness there. Solid is earlier, dashed is
+later. The limiting angle $\delta$ satisfies $\sin\delta=(3/4)\sinh(\log1.4)$ (Appendix B.3).}
+\medskip
+In the third drawing the shaded tips stick out. In those directions the spring would have to become stiffer.
+A smaller shrinkage leaves less room, and the limiting angle per unit of $\log t$ tends to $3/4$. Checking every moment in between allows only $(3/4)\log1.4$, about $14.5^\circ$.
+
+\medskip
+At the limiting speed the spring weakens along one direction only, at the angle $\arctan\sqrt\kappa$ behind its stiff
+axis (1.3). At 9:1 this is about $18^\circ$. The axes turn because the spring ages unevenly.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read the limit from a right triangle}{visual proof}
+Write the stiffness as $Q=q\,R(\theta)DR(\theta)^*$, where $R(\theta)$ is the rotation through $\theta$, $D=\operatorname{diag}(1,\kappa)$, and $\kappa$ is the fixed ratio of soft to stiff, $1/9$ at 9:1. Put $r=-q'/q$, the rate at which the stiff value $q$ fades. In the frame of the turning axes
+\[
+ -\frac{Q'}q=\begin{pmatrix} r&-(1-\kappa)\theta'\\-(1-\kappa)\theta'&\kappa r\end{pmatrix}.
+\]
+No direction gains stiffness when both eigenvalues are nonnegative, so half their difference is
+at most their average $(1+\kappa)r/2$. Take that average as 1. Half the difference is then a hypotenuse.
+\begin{fig}{4.6}
+\begin{scope}[shift={(2.6,1.15)},x=3.25cm,y=3.25cm]
+\fill[blue!7] (0,0)--(1,0) arc[start angle=0,end angle=90,radius=1]--cycle;
+\draw[secondary] (0,0)--(1.12,0) (0,0)--(0,1.04);
+\draw[secondary] (1,0) arc[start angle=0,end angle=90,radius=1];
+\draw[fixed,->] (0,0)--(.8,0);
+\draw[red,line width=1.2pt,->] (.8,0)--(.8,.6);
+\draw[turning] (0,0)--(.8,.6) node[midway,above,sloped,ink] {1};
+\draw[red,thin,densely dotted] (.8,.6)--(.8,.92);
+\draw[red,line width=1pt,fill=white] (.8,.92) circle(2.4pt);
+\fill[ink] (.8,.6) circle(2.2pt);
+\node[blue,below] at (.4,-.02) {fading $\dfrac{1-\kappa}{1+\kappa}=\dfrac45$};
+\end{scope}
+\node[red,anchor=west,align=left] at (6.2,1.98) {turning $\dfrac{2(1-\kappa)}{1+\kappa}\,\dfrac{|\theta'|}r\le\dfrac35$};
+\draw[red,thin] (6.15,1.98)--(5.28,1.98);
+\node[red,anchor=west] at (6.2,4.14) {too fast: stiffness added};
+\draw[red,thin] (6.15,4.14)--(5.33,4.14);
+\end{fig}
+\captionline{Drawn to scale at $\kappa=1/9$. The legs are half the difference of the diagonal entries and the entry beside them. A point inside the quarter circle weakens in every direction.}
+\medskip
+Pythagoras leaves at most $2\sqrt\kappa/(1+\kappa)$ for turning. This is the speed limit (1.2),
+\[
+ |\theta'|\le\frac{\sqrt\kappa}{1-\kappa}\,\frac{-q'}q .
+\]
+\end{panel}
+\takeaway{For $q=t^{-2}$ the limit is $|\theta'|\le B/t$ with $B=2\sqrt\kappa/(1-\kappa)$. At 9:1 the axes turn at most through $(3/4)\log t$.}
+
+\plate{4}{THE LOGARITHMIC CLOCK}{On the logarithmic clock steady turning looks the same at every scale}
+{Use $y=\log t$ as the time and turn at a constant speed $\beta$ on this clock. The threshold is where an energy band touches zero.}
+\begin{panel}
+\sub{Wait, enlarge and turn back}{visual proof}
+Let $K(t)=gt^{-2}R(\beta\log t)DR(\beta\log t)^*$. Follow each column down from the first row to the last.
+\begin{fig}{6.35}
+\foreach \n/\t in {0/1,1/2,2/4,3/8,4/16}{
+ \pgfmathsetmacro\a{\n*.75*ln(2)*180/pi}
+ \pgfmathsetmacro\b{(\n+2)*.75*ln(2)*180/pi}
+ \spring{4.15+1.9*\n}{5.05}{\a}{.56}
+ \spring{4.15+1.9*\n}{3.0}{\b}{.56}
+ \spring{4.15+1.9*\n}{.95}{\a}{.56}
+ \draw[->,secondary] (4.15+1.9*\n,4.23)--(4.15+1.9*\n,3.85);
+ \draw[->,secondary] (4.15+1.9*\n,2.18)--(4.15+1.9*\n,1.80);
+ \node at (4.15+1.9*\n,6.1) {$t=\t$};}
+\node[anchor=west,align=left] at (0,5.05) {the spring\\at time $t$};
+\node[anchor=west,align=left] at (0,3.0) {at time $4t$,\\stiffness $\times\,4^2$};
+\node[anchor=west,align=left] at (0,.95) {turned back\\by $\beta\log4$};
+\end{fig}
+\captionline{Exact, with $\beta=3/4$ and ratio 9:1. All ellipses are drawn on the scale of $t^2K(t)$. The first and last rows agree.}
+\medskip
+The same steps work for any factor $b$ in place of 4,
+\[
+ K(bt)=b^{-2}R(\beta\log b)K(t)R(\beta\log b)^*.
+\]
+So $x(t)\mapsto b^{-1/2}R(-\beta\log b)\,x(bt)$ takes solutions to solutions, as in (2.2). In turning axes, with
+$x=\sqrt t\,\psi(y)$, the coefficients no longer depend on time.
+\end{panel}\hfill
+\begin{panel}
+\sub{Lower the band until it touches zero}{local argument}
+A trial motion $x=\sqrt t\,\psi(y)$ has energy $\int(|\psi'|^2+\tfrac14|\psi|^2-g\,\psi^*RDR^*\psi)\,dy$, with $R=R(\beta y)$. In the turning axes a wave $e^{i\xi y}$ has one of two energies. The lower is
+\[
+ E_-=\xi^2+\beta^2+\frac14-a_0g-\sqrt{b_0^2g^2+4\beta^2\xi^2},
+\]
+with $a_0=(1+\kappa)/2$ and $b_0=(1-\kappa)/2$. Increase the strength $g$.
+\begin{fig}{5.05}
+\begin{axis}[plate axis,at={(1.15cm,1.0cm)},anchor=south west,width=9.1cm,height=3.85cm,
+ xlabel={Frequency $\xi$},ylabel={Lower band $E_-$},xmin=-1.5,xmax=1.5,ymin=-.12,ymax=.6,
+ xtick={-1,0,1},ytick={0,.2,.4},yticklabels={0,0.2,0.4},domain=-1.5:1.5,samples=121,clip=false,
+ declare function={band(\x,\g)=\x*\x+.8125-5*\g/9-sqrt(16*\g*\g/81+2.25*\x*\x);}]
+\addplot[secondary,thin,samples=2] {0};
+\addplot[draw=none,fill=red!22,domain=.43386:1.02366] {band(x,.55)} \closedcycle;
+\addplot[draw=none,fill=red!22,domain=-1.02366:-.43386] {band(x,.55)} \closedcycle;
+\addplot[gold,line width=1.1pt,dash pattern=on 5pt off 1.5pt on 1pt off 1.5pt,domain=-1.38:1.38] {band(x,.3)};
+\addplot[blue,line width=1.2pt,domain=-1.43:1.43] {band(x,.421875)};
+\addplot[red,line width=1.1pt,densely dashed] {band(x,.55)};
+\foreach \s in {-1,1}{\edef\mark{\noexpand\fill[blue] (axis cs:{\s*.73951},0) circle (2.4pt);}\mark}
+\node[gold,anchor=west] at (axis cs:1.53,.56) {$g=0.30$};
+\node[blue,anchor=west] at (axis cs:1.53,.44) {$g=27/64$};
+\node[red,anchor=west] at (axis cs:1.53,.32) {$g=0.55$};
+\end{axis}
+\end{fig}
+\captionline{Exact curves at 9:1 and full speed $\beta=3/4$. The shaded dips have negative energy.}
+\medskip
+At this speed the lowest value of the band is $1/4-a_0g-b_0^2g^2/(4\beta^2)$. At $g=27/64$ it is
+$16/64-15/64-1/64=0$. With fixed axes the band is $\xi^2+1/4-g$ and touches zero already at $g=1/4$.
+The threshold at any speed is $G(\beta)$ in (2.6). Imported: the oscillation theorem (2.3) counts returns as negative
+directions of this energy. No dip means no return. A dip means returns without end.
+\end{panel}
+\takeaway{Turning at full speed at 9:1 prevents every return exactly up to $g=27/64$. Fixed axes manage only $g=1/4$.}
+
+\plate{5}{EVERY SCHEDULE}{No schedule of turning beats turning at full speed}
+{Turn in bursts, pause or rock back and forth. A trial motion that rides with the axes shows that the threshold cannot rise above $G(B)$.}
+\begin{panel}
+\sub{Compare the turning cost at each moment}{local argument}
+Let $\vartheta(y)$ be any history with $|\vartheta'|\le B$, at a fixed ratio $\kappa$. In the energy of Plate 4, now with $R=R(\vartheta)$, a motion that turns with the axes meets $\vartheta'$ only as $\vartheta'^2$.
+\begin{fig}{6.6}
+\begin{axis}[plate axis,at={(1.3cm,3.75cm)},anchor=south west,width=10.6cm,height=2.65cm,
+ axis on top,ylabel={Angle $\vartheta$},xmin=0,xmax=10,ymin=-.6,ymax=4,xtick={2,3.5,5,7,8.5},xticklabels=\empty,ytick={0,2,4},clip=true]
+\fill[red!7] (axis cs:0,0)--(axis cs:5.33333,4)--(axis cs:10,4)--(axis cs:10,-.6)--(axis cs:.8,-.6)--cycle;
+\addplot[turning,domain=0:5.4,samples=2] {.75*x};
+\addplot[gold,line width=1.3pt] coordinates {(0,0) (2,1.5) (3.5,1.5) (5,.75) (7,2.25) (8.5,1.125) (10,1.575)};
+\end{axis}
+\node[red,anchor=west] at (6.85,5.95) {full speed};
+\node[gold,anchor=west] at (9.2,4.45) {some schedule};
+\begin{axis}[plate axis,at={(1.3cm,.95cm)},anchor=south west,width=10.6cm,height=2.1cm,
+ xlabel={Logarithmic time $y$},ylabel={$\vartheta'^2$},xmin=0,xmax=10,ymin=0,ymax=.75,
+ xtick={0,2,3.5,5,7,8.5,10},xticklabels={0,2,3.5,5,7,8.5,10},ytick={0,.5625},yticklabels={0,$B^2$}]
+\addplot[gold,line width=1.1pt,fill=gold!20] coordinates {(0,0) (0,.5625) (2,.5625) (2,0) (3.5,0) (3.5,.25) (5,.25) (5,.5625) (7,.5625) (8.5,.5625) (8.5,.09) (10,.09) (10,0)};
+\addplot[turning] coordinates {(0,.5625) (10,.5625)};
+\end{axis}
+\end{fig}
+\captionline{\argumentlabel{illustration} One invented schedule (solid) at 9:1, drawn to scale. It pauses, turns back
+and rushes. The square forgets the sign of the turning.}
+\medskip
+Wherever the schedule slows, pauses or reverses, $\vartheta'^2$ stays at or below $B^2$. If nothing else in the
+energy depends on $\vartheta$, full speed is the worst case for the trial motion. The next panel
+removes everything else.
+\end{panel}\hfill
+\begin{panel}
+\sub{A right angle removes the cross term}{local argument}
+Ride along with $\psi=\chi(y)\,R(\vartheta)\,e^{ik\vartheta}\,v$, where $\chi$ is a real cutoff, $v$ a fixed complex vector and $J$ the quarter turn. Seen
+from the axes, $\psi'$ is the sum of
+\[
+ \chi'v\qquad\text{and}\qquad\chi\,\vartheta'\,Mv,\qquad M=J+ikI .
+\]
+\begin{fig}{3.75}
+\begin{scope}[shift={(2.6,.65)}]
+\draw[secondary] (3.85,0)--(3.85,.25)--(4.1,.25);
+\draw[ink,line width=1.2pt,->] (0,0)--(4.1,0) node[midway,below] {$|\chi'|\,|v|$};
+\draw[turning] (0,0)--(4.1,2.75);
+\draw[turning] (4.1,1.7)--(4.1,2.75);
+\draw[gold,line width=1.3pt,->] (4.1,0)--(4.1,1.7);
+\draw[gold,line width=1.3pt] (0,0)--(4.1,1.7);
+\fill[red] (4.1,2.75) circle(2.3pt);
+\node[gold,anchor=west] at (4.25,.85) {$|\chi|\,|\vartheta'|\,|Mv|$};
+\node[red,anchor=west] at (4.25,2.75) {$|\chi|\,B\,|Mv|$ at full speed};
+\node[gold,rotate=22.5] at (2.35,.68) {$|\psi'|$};
+\end{scope}
+\end{fig}
+\captionline{Lengths are schematic. The right angle is exact, because $M^*=-M$ makes the real part of $v^*Mv$ zero.}
+\medskip
+The spring term is $\psi^*RDR^*\psi=\chi^2\,v^*Dv$, with no $\vartheta$ in it. So this motion costs at most what
+it costs at uniform speed $B$.
+
+\medskip
+Let $g>G(B)$. Plate 4 gives a wave $\xi$ and a vector $v$ of negative energy at speed $B$. Put $k=\xi/B$ and take
+$\chi$ long. The energy is negative for \emph{every} schedule. Repeat it on disjoint stretches of $y$, and
+(2.3) gives infinitely many returns.
+\end{panel}
+\takeaway{Theorem 2.1. For $q=t^{-2}$, a fixed ratio and no stiffness ever added, $G(B)$ is the greatest strength without returns.}
+
+\plate{6}{THE CEILING}{Over all stiffness ratios the ceiling is 27/64, reached at 9:1}
+{Full speed is best for $1/t^2$ springs at each ratio. It remains to choose the ratio. Write $s=\sqrt\kappa$, so that 9:1 means $s=1/3$.}
+\begin{panel}
+\sub{Two effects compete}{from the paper}
+A nearly isotropic spring gains little from turning. A very lopsided spring could gain much, but its speed limit
+$B=2s/(1-s^2)$ is close to zero.
+\begin{fig}{6.25}
+\begin{axis}[plate axis,at={(1.3cm,1.5cm)},anchor=south west,width=10.9cm,height=4.6cm,
+ xlabel={Square root of the stiffness ratio, $s=\sqrt\kappa$},ylabel={Best threshold $G(B)$},xmin=0,xmax=1,ymin=.22,ymax=.46,
+ xtick={0,.33333,.66667,1},xticklabels={0,$\frac13$,$\frac23$,1},ytick={.25,.33333,.421875},yticklabels={$\frac14$,$\frac13$,$\frac{27}{64}$}]
+\draw[secondary,densely dotted,semithick] (axis cs:0,.25)--(axis cs:1,.25);
+\draw[secondary,densely dotted,semithick] (axis cs:0,.33333)--(axis cs:.153,.33333);
+\draw[gold,densely dashed] (axis cs:.33333,.22)--(axis cs:.33333,.421875)--(axis cs:0,.421875);
+\addplot[gold,line width=1.3pt,densely dashed,domain=0:.13968,samples=41] {.25+4*x^2/(1-x^2)^2};
+\addplot[blue,line width=1.3pt,domain=.13968:1,samples=121] {4*x/(1+x)^4};
+\fill[gold] (axis cs:.33333,.421875) circle (2.8pt);
+\node[anchor=west] at (axis cs:.37,.435) {ratio 9:1};
+\node[blue,anchor=west] at (axis cs:.68,.385) {$\dfrac{4s}{(1+s)^4}$};
+\node[secondary,anchor=south] at (axis cs:.5,.25) {fixed axes, every ratio};
+\node[anchor=north] at (axis cs:.135,.249) {turns slowly};
+\node[anchor=north] at (axis cs:.86,.249) {little to gain};
+\end{axis}
+\end{fig}
+\captionline{Exact curve from (2.8). Below the critical speed $\beta_c$ of (2.6) the band of Plate 4 is lowest at $\xi=0$ and $G(B)=1/4+B^2$. That is the dashed left part, $s<0.14$. It stays below $1/3$.}
+\medskip
+At 9:1 turning without a speed limit would approach $0.45$. A spring that only weakens obtains $55/64$ of that gain over $1/4$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Cut a unit length into four parts}{visual proof}
+On the main branch $B\ge\beta_c$ put $u=s/(1+s)$. Then $1-u=1/(1+s)$ and
+\[
+ \frac{4s}{(1+s)^4}=4\,u\,(1-u)^3=108\cdot u\cdot\frac{1-u}3\cdot\frac{1-u}3\cdot\frac{1-u}3 .
+\]
+The last four factors are lengths with sum 1. When is their product largest?
+\begin{fig}{4.7}
+\foreach \y/\u/\r/\v in {3.55/.142857/{36:1}/{\approx0.360},2.05/.25/{9:1}/{=27/64},.55/.4/{9:4}/{\approx0.346}}{
+ \pgfmathsetmacro\w{8.0*\u}
+ \pgfmathsetmacro\p{8.0*(1-\u)/3}
+ \node[anchor=east] at (1.45,\y+.3) {\r};
+ \fill[red!22] (1.7,\y) rectangle ++(\w,.6);
+ \fill[blue!9] (1.7+\w,\y) rectangle (9.7,\y+.6);
+ \foreach \j in {0,1,2}\draw[blue,line width=.9pt] ({1.7+\w+\j*\p},\y) rectangle ++(\p,.6) ++({-.5*\p},-.3) node {\ifdim\p pt>1.8pt $(1-u)/3$\fi};
+ \draw[red,line width=1.2pt] (1.7,\y) rectangle ++(\w,.6);
+ \node at (1.7+.5*\w,\y+.3) {$u$};
+ \node[anchor=west] at (10.0,\y+.3) {$G\v$};}
+\node[anchor=east] at (1.45,4.5) {ratio};
+\end{fig}
+\captionline{Drawn to scale. The three blue parts are equal in every row. Only at 9:1 are all four equal.}
+\medskip
+Replacing two unequal parts by their average keeps the sum and raises the product. So the largest product has four equal
+parts, with $u=1/4$, $s=1/3$ and
+\[
+ \max G(B)=108\cdot\left(\frac14\right)^4=\frac{27}{64}.
+\]
+The paper finds the same point from the derivative $4(1-3s)/(1+s)^5$.
+\end{panel}
+\takeaway{Corollary 2.2. For planar $1/t^2$ springs of fixed ratio, with no stiffness ever added, turning prevents returns only up to $27/64$.}
+
+\plate{7}{THE REVERSAL}{Above the threshold more turning can mean more returns}
+{Now some returns must happen. Compare how often they come with fixed axes and with full-speed turning, at the ratio 9:1.}
+\begin{panel}
+\sub{Compare the widths of the negative bands}{local argument}
+For the $1/t^2$ spring, the returns per unit of $\log t$ are the total length of frequencies with
+negative energy, divided by $2\pi$ (4.1). Read that length along a horizontal line.
+\begin{fig}{6.35}
+\begin{axis}[plate axis,at={(1.2cm,1.0cm)},anchor=south west,width=8.7cm,height=5.15cm,
+ xlabel={Frequency $\xi$},ylabel={Strength $g$},xmin=-1.6,xmax=1.6,ymin=.2,ymax=1.12,clip=true,
+ xtick={-1,0,1},ytick={.25,.421875,.52386,1},yticklabels={$\frac14$,$\frac{27}{64}$,$g_\times$,1},
+ declare function={h(\X)=65/72+10*\X/9;gb(\x)=4.5*(h(\x*\x)-sqrt(h(\x*\x)^2-(4/9)*(\x^4-.625*\x*\x+169/256)));}]
+\addplot[draw=none,fill=red!11,domain=-1.5:1.5,samples=121] {gb(x)} -- cycle;
+\addplot[draw=none,fill=blue!13,fill opacity=.75,domain=-.94:.94,samples=81] {.25+x*x} -- cycle;
+\addplot[fixed,domain=-.94:.94,samples=81] {.25+x*x};
+\addplot[turning,domain=-1.5:1.5,samples=121] {gb(x)};
+\draw[fixed,line width=2.2pt,line cap=butt] (axis cs:-.86603,1.014)--(axis cs:.86603,1.014);
+\draw[red,line width=2.2pt,line cap=butt,dash pattern=on 5pt off 3pt] (axis cs:-1.34492,.986)--(axis cs:1.34492,.986);
+\draw[fixed,line width=2.2pt,line cap=butt] (axis cs:-.52332,.538)--(axis cs:.52332,.538);
+\draw[red,line width=2.2pt,line cap=butt,dash pattern=on 5pt off 3pt] (axis cs:0.46983,.510)--(axis cs:0.99314,.510) (axis cs:-0.99314,.510)--(axis cs:-0.46983,.510);
+\draw[fixed,line width=2.2pt,line cap=butt] (axis cs:-.33166,.36)--(axis cs:.33166,.36);
+\end{axis}
+\node[anchor=west,align=left] at (10.1,5.45) {turning longer:\\1.55 times};
+\node[anchor=west,align=left] at (10.1,2.85) {equal lengths};
+\node[anchor=west,align=left] at (10.1,1.9) {turning: none};
+\end{fig}
+\captionline{Exact regions. Solid bars are the lengths for fixed axes, dashed bars for turning axes. Each pair of bars belongs to one $g$ (0.36,
+$g_\times$ and 1) and is separated slightly.}
+\medskip
+The lengths agree where $280g^2-2466g+1215=0$, at $g_\times\approx0.5239$. The proof in the paper covers
+every $g$ up to $9/4$. Until then fixed axes leave the soft direction idle. Turning shares the
+stiffness out. Near the threshold that dilutes the one pull that matters. For a stronger spring, the soft direction joins in.
+\end{panel}\hfill
+\begin{panel}
+\sub{Count returns under another aging law}{numerical evidence}
+Take the stretched exponential $q=e^{-\varepsilon t^p}$ and measure its strength $r$ at the peak of $gt^2q$. As $p\to0$
+the best no-return threshold tends to the same 27/64 (Theorem~3.1).
+\begin{fig}{5.2}
+\begin{axis}[plate axis,at={(1.45cm,1.05cm)},anchor=south west,width=10.8cm,height=3.95cm,xmode=log,
+ xlabel={Peak strength $r$, logarithmic scale},ylabel={Turning minus fixed},
+ xmin=.21,xmax=31.5,xtick={.25,.5,1,2,5,10,25},xticklabels={0.25,0.5,1,2,5,10,25},xminorticks=false,
+ ymin=-.2,ymax=.34,ytick={-.2,0,.2},yticklabels={$-0.2$,0,0.2}]
+\begin{scope}\clip (axis cs:.21,0) rectangle (axis cs:31.5,.34);
+\addplot[draw=none,fill=red!18] table[x=r,y=difference] {\data/reversal-formula.dat} -- (axis cs:30,0) -- cycle;\end{scope}
+\begin{scope}\clip (axis cs:.21,0) rectangle (axis cs:31.5,-.2);
+\addplot[draw=none,fill=blue!16] table[x=r,y=difference] {\data/reversal-formula.dat} -- (axis cs:30,0) -- cycle;\end{scope}
+\addplot[ink,line width=1.1pt] table[x=r,y=difference] {\data/reversal-formula.dat};
+\draw[secondary,thin] (axis cs:.21,0)--(axis cs:31.5,0);
+\addplot[only marks,mark=*,mark size=1.9pt,ink,mark options={fill=white}] table[x=r,y=difference] {\data/reversal-counts.dat};
+\draw[thin] (axis cs:.7232,.004)--(axis cs:.5,.1);
+\node[anchor=south] at (axis cs:.46,.1) {$r\approx0.72$};
+\draw[thin] (axis cs:6.62,.004)--(axis cs:10.5,.1);
+\node[anchor=south] at (axis cs:12,.1) {$r\approx6.6$};
+\node[red,align=center] at (axis cs:2.05,.09) {more returns\\with turning};
+\node[blue,anchor=west] at (axis cs:.68,-.14) {fewer returns};
+\end{axis}
+\end{fig}
+\captionline{Turning follows the full-speed schedule (4.3). Counts multiplied by $\sqrt p$. Curve: the limit formula of Theorem~4.2, by numerical quadrature. Dots: direct counts at
+$p=10^{-5}$. Floating point, without certified error bounds.}
+\medskip
+At $r=2$ and $p=10^{-5}$ the direct counts are 259 with fixed axes and 341 with turning axes. In a different limit, $p$ fixed and $\varepsilon\to0$, turning changes the count by at most a logarithmic term (Theorem~5.1).
+
+\medskip
+These counts are conjugate returns, added over all pushes. They are not repeated crossings by one push.
+\end{panel}
+\takeaway{Proposition 4.1. For the $1/t^2$ spring at 9:1, full-speed turning gives fewer returns for $1/4<g<g_\times$ and more for $g_\times<g\le9/4$.}
+\end{document}

@@ -1,0 +1,86 @@
+{
+ "fig:opening": {
+  "kind": "svg",
+  "number": 1,
+  "file": "opening.svg",
+  "clip": [
+   82.2,
+   83.5,
+   513.0,
+   254.6
+  ],
+  "alt": "Two plots against time on a logarithmic scale. In the first, the distance from home after one push rises and returns to zero near time 2040 with fixed axes, and keeps growing with turning axes. In the second, the smallest scaled distance over all launches touches zero again and again with fixed axes and stays above zero with turning axes."
+ },
+ "fig:ceiling": {
+  "kind": "svg",
+  "number": 2,
+  "file": "ceiling.svg",
+  "clip": [
+   82.2,
+   405.4,
+   513.0,
+   577.9
+  ],
+  "alt": "Two curves. The threshold rises with the turning speed from 1/4 at speed zero, through the critical speed, to 27/64 at the speed limit 3/4, below a dotted line at 0.45. The best threshold against the square root of the stiffness ratio has one maximum, 27/64 at 1/3."
+ },
+ "fig:regimes": {
+  "kind": "svg",
+  "number": 3,
+  "file": "regimes.svg",
+  "clip": [
+   82.2,
+   224.9,
+   513.0,
+   432.0
+  ],
+  "alt": "Two plots of return counts. For strong springs the counts for fixed and turning axes lie close to one rising straight line. Near the first threshold the count for turning axes is zero throughout, while the count for fixed axes climbs to several hundred as the aging exponent falls, above a dashed lower bound."
+ },
+ "fig:reversal": {
+  "kind": "svg",
+  "number": 4,
+  "file": "reversal.svg",
+  "clip": [
+   82.2,
+   83.5,
+   513.0,
+   254.5
+  ],
+  "alt": "Scaled return counts against coupling. The curves for fixed and turning axes cross twice, and markers for direct counts lie on them. The difference is negative below about 0.72, positive up to about 6.6, and slightly negative beyond."
+ },
+ "fig:beam": {
+  "kind": "svg",
+  "number": 5,
+  "file": "beam.svg",
+  "clip": [
+   82.2,
+   83.5,
+   513.0,
+   279.9
+  ],
+  "alt": "The first mode of a clamped beam with its rescaled derivative, both zero at the two walls. Beside it, on logarithmic scales, the number of returns per unit log time against the excess coupling: two parallel steep lines for fixed axes and the optimal speed, and a flatter, higher line for the critical speed."
+ },
+ "fig:cone": {
+  "kind": "svg",
+  "number": 6,
+  "file": "cone.svg",
+  "clip": [
+   82.2,
+   149.8,
+   513.0,
+   311.9
+  ],
+  "alt": "A cone standing on its tip. One path runs straight down to the tip, the other spirals down around the axis. Beside it, a right triangle in a quarter circle of radius one, with sides 4/5 inward and 3/5 around and hypotenuse one."
+ },
+ "fig:crossover": {
+  "kind": "svg",
+  "number": 7,
+  "file": "crossover.svg",
+  "clip": [
+   82.2,
+   474.7,
+   513.0,
+   658.4
+  ],
+  "alt": "Three quartic potentials: two wells, one flat minimum and one narrower well. Beside them, the ratio of computed to limiting shifts for the first two thresholds, which climbs to one as the aging exponent falls."
+ }
+}

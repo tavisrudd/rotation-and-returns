@@ -1,0 +1,26 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.75cm},returns axis,ymin=.23,ymax=.485,ytick={.25,.30,.35,.40,.45},yticklabels={0.25,0.30,0.35,0.40,0.45}]
+\nextgroupplot[title={(a) Choose the speed at a 9:1 ratio},xlabel={Log-time rotation speed $\beta$},ylabel={Threshold $G(\beta)$},
+ xmin=-.015,xmax=.79,xtick={0,.25,.5,.75},xticklabels={0,0.25,0.5,0.75}]
+\draw[secondary,densely dotted,semithick] (axis cs:-.015,.45)--(axis cs:.79,.45);
+\node[secondary,anchor=south west,font=\small] at (axis cs:0,.45) {No speed limit: 0.45};
+\addplot[blue,line width=1.1pt] table[x=beta,y=G] {figures/data/ceiling-speed.dat};
+\draw[red,densely dashed] (axis cs:.267261,.23)--(axis cs:.267261,.321429);
+\fill[blue] (axis cs:0,.25) circle (1.8pt);
+\fill[red] (axis cs:.267261,.321429) circle (1.8pt);
+\fill[ochre] (axis cs:.75,.421875) circle (1.8pt);
+\draw[red,thin] (axis cs:.267261,.321429)--(axis cs:.36,.302);
+\node[red,anchor=west,font=\small,inner sep=1pt] at (axis cs:.365,.300) {Critical speed};
+\draw[ochre,thin] (axis cs:.75,.421875)--(axis cs:.64,.362);
+\node[ochre,anchor=north,font=\small,inner sep=1pt] at (axis cs:.6,.360) {Optimum $27/64$};
+\nextgroupplot[title={(b) Choose the stiffness ratio},xlabel={Stiffness square-root ratio $s=\sqrt{\kappa}$},ylabel={Best threshold $G(B)$},
+ xmin=0,xmax=1,xtick={0,.25,.5,.75,1},xticklabels={0,0.25,0.5,0.75,1}]
+\draw[secondary,densely dotted,semithick] (axis cs:0,.25)--(axis cs:1,.25);
+\node[secondary,anchor=south,font=\small] at (axis cs:.62,.25) {Fixed axes: 1/4};
+\addplot[blue,line width=1.1pt] table[x=s,y=G] {figures/data/ceiling-ratio.dat};
+\draw[ochre,densely dashed] (axis cs:.333333,.23)--(axis cs:.333333,.485);
+\fill[ochre] (axis cs:.333333,.421875) circle (1.8pt);
+\draw[ochre,thin] (axis cs:.333333,.421875)--(axis cs:.46,.450);
+\node[ochre,anchor=west,font=\small,inner sep=1pt] at (axis cs:.465,.453) {$27/64$ at $s=1/3$};
+\end{groupplot}
+\end{tikzpicture}

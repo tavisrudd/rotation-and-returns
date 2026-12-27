@@ -1,0 +1,496 @@
+% Notation of Rotation and Returns in an Aging Spring, by section.
+
+% Abstract
+\ReaderSymbol{paper-start}{t}{Time}{Nonnegative real number}{Time, or in Section~\ref{sec:broader} distance or position.}{}{sec:intro}
+
+% Section 1
+\ReaderUse{sec:intro}{paper-start}{t}
+\ReaderSymbol{sec:intro}{\pi}{Pi}{Real number}{The circle constant.}{}{sec:intro}
+\ReaderSymbol{sec:intro}{n}{Index of the return}{Positive integer}{Number of the return along the stiff axis, when the axes are fixed.}{}{fig:opening}
+\ReaderSymbol{sec:intro}{\preceq}{Loewner order}{Relation between symmetric matrices}{$A\preceq C$ means that $C-A$ is positive semidefinite.}{}{sec:rules}
+\ReaderSymbol{sec:intro}{g}{Coupling}{Positive real number}{Overall strength of the spring, the factor in $x''+gQ(t)x=0$.}{}{eq:main}
+\ReaderSymbol{sec:intro}{\kappa}{Stiffness ratio}{Real number}{Ratio of the soft to the stiff eigenvalue of $Q(t)$. At $9:1$ it is $1/9$.}{$0<\kappa<1$}{eq:main}
+\ReaderSymbol{sec:intro}{x}{Displacement}{Vector in $\R^2$}{Position of the mass relative to home, a solution of \eqref{eq:main}.}{}{eq:main}
+\ReaderAlias{sec:intro}{x}{x',x'',x(t)}
+\ReaderSymbol{sec:intro}{Q}{Normalized stiffness}{Positive definite $2\times2$ matrix}{$Q(t)=q(t)R(\theta(t))DR(\theta(t))^*$. The stiffness is $gQ$.}{}{eq:main}
+\ReaderAlias{sec:intro}{Q}{Q(t),Q'}
+\ReaderSymbol{sec:intro}{q}{Aging law}{Positive function}{Larger eigenvalue of $Q(t)$.}{}{eq:main}
+\ReaderAlias{sec:intro}{q}{q(t),q'(t),q'}
+\ReaderSymbol{sec:intro}{\theta}{Orientation}{Real function}{Angle of the stiff axis at time $t$.}{}{eq:main}
+\ReaderAlias{sec:intro}{\theta}{\theta(t),\theta'(t),\theta'}
+\ReaderSymbol{sec:intro}{R}{Rotation}{Matrix function}{$R(\theta)=\exp(\theta J)$, rotation of the plane through $\theta$.}{}{eq:main}
+\ReaderAlias{sec:intro}{R}{R(\theta),R(\theta(t))}
+\ReaderSymbol{sec:intro}{J}{Quarter turn}{$2\times2$ matrix}{Counterclockwise rotation through a right angle.}{}{eq:main}
+\ReaderSymbol{sec:intro}{D}{Stiffness ratio matrix}{$2\times2$ matrix}{$D=\diag(1,\kappa)$.}{}{eq:main}
+\ReaderSymbol{sec:intro}{E}{Energy}{Nonnegative function}{$E=\frac12(|x'|^2+gx^*Qx)$. It never increases along a motion if the spring weakens in every direction.}{}{sec:rules}
+\ReaderAlias{sec:intro}{E}{E'}
+\ReaderSymbol{sec:intro}{v}{Direction of loss}{Vector in $\R^2$}{$(1,-\sqrt\kappa)^*$ in the moving frame. A spring turning counterclockwise at the speed limit weakens only along it.}{}{eq:rankone}
+\ReaderAlias{sec:intro}{v}{v^*}
+
+% Section 2
+\ReaderUse{sec:control}{paper-start}{t}
+\ReaderUse{sec:control}{sec:intro}{\pi}
+\ReaderSymbol{sec:control}{e}{Base of the natural logarithm}{Real number}{Euler's number.}{}{sec:control}
+\ReaderSymbol{sec:control}{\R}{Real numbers}{Field}{The real numbers. $\R^2$ is the plane.}{}{eq:index}
+\ReaderSymbol{sec:control}{I}{Identity}{$2\times2$ matrix}{Identity matrix.}{}{sec:energy}
+\ReaderSymbol{sec:control}{i}{Imaginary unit}{Complex number}{Square root of $-1$.}{}{eq:band}
+\ReaderSymbol{sec:control}{H_0^1}{Sobolev space}{Function space}{Functions on an interval that are square integrable with their derivative and vanish at both ends.}{}{eq:index}
+\ReaderSymbol{sec:control}{e_1}{First unit vector}{Vector in $\R^2$}{$(1,0)^*$, the first coordinate direction.}{}{sec:flatout}
+\ReaderSymbol{sec:control}{e_2}{Second unit vector}{Vector in $\R^2$}{$(0,1)^*$, the second coordinate direction.}{}{sec:flatout}
+\ReaderUse{sec:control}{sec:intro}{g}
+\ReaderUse{sec:control}{sec:intro}{\kappa}
+\ReaderUse{sec:control}{sec:intro}{Q}
+\ReaderUse{sec:control}{sec:intro}{q}
+\ReaderUse{sec:control}{sec:intro}{R}
+\ReaderUse{sec:control}{sec:intro}{J}
+\ReaderUse{sec:control}{sec:intro}{D}
+\ReaderUse{sec:control}{sec:intro}{\theta}
+\ReaderUse{sec:control}{sec:intro}{x}
+\ReaderSymbol{sec:control}{y}{Logarithmic time}{Real number}{$y=\log t$.}{}{sec:control}
+\ReaderSymbol{sec:control}{\vartheta}{Orientation in log time}{Real function}{$\vartheta(y)=\theta(e^y)$.}{}{sec:control}
+\ReaderAlias{sec:control}{\vartheta}{\vartheta(y),\vartheta'}
+\ReaderSymbol{sec:control}{B}{Speed limit}{Positive real number}{Greatest turning speed in log time of an inverse-square spring that weakens in every direction, $B=2\sqrt\kappa/(1-\kappa)$.}{}{eq:B}
+\ReaderSymbol{sec:control}{\beta}{Turning speed}{Real number}{Constant speed of turning in log time, $\vartheta(y)=\beta y$.}{}{eq:dilation}
+\ReaderSymbol{sec:control}{K}{Stiffness at constant speed}{Matrix function}{$K(t)=gt^{-2}R(\beta\log t)DR(\beta\log t)^*$.}{}{eq:dilation}
+\ReaderAlias{sec:control}{K}{K(t),K(bt)}
+\ReaderSymbol{sec:control}{b}{Dilation factor}{Positive real number}{Factor by which time is rescaled.}{}{eq:dilation}
+\ReaderSymbol{sec:control}{\psi}{Rescaled displacement}{Function with values in $\R^2$ or $\mathbb C^2$}{$x(t)=\sqrt t\,\psi(\log t)$.}{}{sec:control}
+\ReaderAlias{sec:control}{\psi}{\psi(y),\psi'}
+\ReaderSymbol{sec:control}{T_1}{First return time}{Positive real number}{Time of the first return, for a launch at $t=1$.}{}{sec:control}
+\ReaderSymbol{sec:control}{t_0}{Launch time}{Nonnegative real number}{Time at which the mass leaves home.}{}{sec:energy}
+\ReaderSymbol{sec:control}{Y}{Launch matrix}{Matrix function}{Solution with $Y(t_0)=0$ and $Y'(t_0)=I$. Its columns are the motions after the two unit pushes.}{}{sec:energy}
+\ReaderAlias{sec:control}{Y}{Y(t),Y(t_0),Y'(t_0)}
+\ReaderSymbol{sec:control}{N}{Return count}{Nonnegative integer}{$N(T)$ is the number of conjugate returns strictly before $T$, with multiplicity.}{}{eq:index}
+\ReaderAlias{sec:control}{N}{N(T)}
+\ReaderSymbol{sec:control}{T}{End of the time window}{Positive real number}{Returns are counted strictly before it.}{}{eq:index}
+\ReaderSymbol{sec:control}{\ind}{Negative index}{Nonnegative integer}{Greatest dimension of a subspace on which a quadratic form is strictly negative.}{}{eq:index}
+\ReaderSymbol{sec:control}{f}{Test function}{Function in $H_0^1$}{Test in the variational index \eqref{eq:index}.}{}{eq:index}
+\ReaderSymbol{sec:control}{w}{Displacement in the moving frame}{Vector function}{$w=R^*\psi$, in coordinates that turn with the axes.}{}{eq:rotform}
+\ReaderAlias{sec:control}{w}{w',w^*}
+\ReaderSymbol{sec:control}{\xi}{Frequency}{Real number}{Frequency of a Fourier mode in log time.}{}{eq:band}
+\ReaderSymbol{sec:control}{E_\pm}{Energy bands}{Real functions}{Eigenvalues of the symbol of the form \eqref{eq:rotform} at frequency $\xi$.}{}{eq:band}
+\ReaderAlias{sec:control}{E_\pm}{E_+,E_-}
+\ReaderSymbol{sec:control}{a_0}{Mean of the two eigenvalues}{Real number}{$a_0=(1+\kappa)/2$, the mean of the eigenvalues of $D$.}{}{eq:band}
+\ReaderSymbol{sec:control}{b_0}{Half the difference of the eigenvalues}{Positive real number}{$b_0=(1-\kappa)/2$, half the difference of the eigenvalues of $D$.}{}{eq:band}
+\ReaderSymbol{sec:control}{\beta_c}{Critical speed}{Positive real number}{$\beta_c^2=(1-\kappa)/(4(3+\kappa))$. Up to this speed the lower band is lowest at $\xi=0$ when $g=G(\beta)$. Above it the lowest point splits in two.}{}{eq:gc}
+\ReaderAlias{sec:control}{\beta_c}{\beta_c^2}
+\ReaderSymbol{sec:control}{G}{No-return threshold}{Function}{$G(\beta)$ is the greatest coupling without returns for the inverse-square law at constant turning speed $\beta$. $G(\infty)=1/(2(1+\kappa))$ is its limit for fast turning.}{}{eq:gc}
+\ReaderAlias{sec:control}{G}{G(\beta),G(B),G(\infty)}
+\ReaderSymbol{sec:control}{\chi}{Cutoff}{Real function}{Compactly supported factor of the trial function.}{}{eq:trial}
+\ReaderSymbol{sec:control}{k}{Phase rate}{Real number}{Phase of the trial function per unit angle of turning.}{}{eq:trial}
+\ReaderSymbol{sec:control}{v}{Fixed vector of the trial function}{Vector in $\mathbb C^2$}{Constant vector carried along by the turning axes.}{}{eq:trial}
+\ReaderSymbol{proof-thm:opt}{\ell}{Length of the plateau}{Positive real number}{Length of the interval on which $\chi=1$.}{}{thm:opt}
+\ReaderSymbol{sec:control}{s}{Root of the ratio}{Real number}{$s=\sqrt\kappa$.}{$0<s<1$}{cor:ceiling}
+
+% Section 3
+\ReaderUse{sec:smallp}{paper-start}{t}
+\ReaderUse{sec:smallp}{sec:control}{e}
+\ReaderSymbol{sec:smallp}{z}{Log time from the peak}{Real number}{$z=y-y_p$.}{}{eq:envelope}
+\ReaderSymbol{sec:smallp}{c}{Constant of the lower bound}{Positive real number}{Constant $c(r)$ that depends on $r$ only.}{}{thm:stretched}
+\ReaderAlias{sec:smallp}{c}{c(r)}
+\ReaderSymbol{sec:smallp}{j}{Index}{Positive integer}{Position of a threshold in increasing order.}{}{thm:stretched}
+\ReaderUse{sec:smallp}{sec:intro}{g}
+\ReaderUse{sec:smallp}{sec:intro}{\kappa}
+\ReaderUse{sec:smallp}{sec:intro}{R}
+\ReaderUse{sec:smallp}{sec:intro}{D}
+\ReaderUse{sec:smallp}{sec:control}{B}
+\ReaderUse{sec:smallp}{sec:control}{G}
+\ReaderUse{sec:smallp}{sec:control}{y}
+\ReaderUse{sec:smallp}{sec:control}{\vartheta}
+\ReaderUse{sec:smallp}{sec:control}{\psi}
+\ReaderSymbol{sec:smallp}{p}{Aging exponent}{Positive real number}{Exponent of the stretched exponential $e^{-\varepsilon t^p}$.}{}{sec:smallp}
+\ReaderSymbol{sec:smallp}{\varepsilon}{Aging rate}{Positive real number}{Rate in the stretched exponential $e^{-\varepsilon t^p}$.}{}{sec:smallp}
+\ReaderSymbol{sec:smallp}{q_p}{Stretched exponential}{Positive function}{$q_p(t)=e^{-\varepsilon t^p}$.}{}{sec:smallp}
+\ReaderAlias{sec:smallp}{q_p}{q_p(t)}
+\ReaderSymbol{sec:smallp}{m_*}{Peak of the effective strength at unit coupling}{Positive real number}{$\max_{t>0}t^2q_p(t)$.}{}{sec:smallp}
+\ReaderSymbol{sec:smallp}{r}{Peak strength}{Positive real number}{$r=gm_*$, the greatest effective strength on the logarithmic clock.}{}{sec:smallp}
+\ReaderSymbol{sec:smallp}{y_p}{Log time of the peak}{Real number}{Logarithm of the time at which $t^2q_p(t)$ is greatest, $y_p=p^{-1}\log(2/(\varepsilon p))$.}{}{eq:envelope}
+\ReaderSymbol{sec:smallp}{F_p}{Envelope}{Function with values in $(0,1]$}{Effective strength relative to its peak, at log time $z$ from the peak.}{}{eq:envelope}
+\ReaderAlias{sec:smallp}{F_p}{F_p(z),F_p(y-y_p)}
+\ReaderSymbol{sec:smallp}{r_j}{Coupling thresholds}{Positive real numbers}{Values of $r$ at which new returns become possible, in increasing order with multiplicity.}{}{thm:stretched}
+\ReaderAlias{sec:smallp}{r_j}{r_1,r_j(p,\vartheta),r_1(p,\vartheta)}
+\ReaderSymbol{sec:smallp}{N(\infty)}{Total return count}{Nonnegative integer}{Number of all conjugate returns after a launch at $t=0$, with multiplicity.}{}{thm:stretched}
+\ReaderSymbol{sec:smallp}{N_{\rm fixed}}{Return count with fixed axes}{Nonnegative integer}{Total number of returns when the axes stay fixed, at $\kappa=1/9$ and $r=0.30$.}{}{eq:contrast}
+\ReaderSymbol{sec:smallp}{N_{\rm turning}}{Return count with turning axes}{Nonnegative integer}{Total number of returns when the axes are held fixed early and then turn at speed $1/4$, at $\kappa=1/9$ and $r=0.30$.}{}{eq:contrast}
+\ReaderSymbol{sec:smallp}{t_*}{Peak time}{Positive real number}{Time at which the effective strength is greatest.}{}{eq:contrast}
+\ReaderSymbol{sec:smallp}{\Lambda}{Strength of a slowly aging spring}{Positive real number}{$\Lambda=\sqrt g\,\varepsilon^{-1/p}$.}{}{sec:bulk}
+
+% Section 4
+\ReaderUse{sec:onecount}{sec:intro}{g}
+\ReaderUse{sec:onecount}{sec:intro}{\pi}
+\ReaderUse{sec:onecount}{sec:control}{e}
+\ReaderSymbol{sec:onecount}{O}{Order symbol}{Notation}{$O(f)$ is a quantity bounded by a constant times $f$ in the stated limit.}{}{thm:local}
+\ReaderSymbol{sec:onecount}{o}{Small order symbol}{Notation}{$o(f)$ is a quantity whose ratio to $f$ tends to zero in the stated limit.}{}{thm:local}
+\ReaderSymbol{sec:onecount}{x}{Gaussian variable}{Real number}{Variable of integration in $\mathcal I_\beta(r)$. The strength there is $re^{-x^2}$.}{}{eq:I}
+\ReaderUse{sec:onecount}{sec:control}{\vartheta}
+\ReaderUse{sec:onecount}{sec:intro}{\kappa}
+\ReaderUse{sec:onecount}{sec:control}{B}
+\ReaderUse{sec:onecount}{sec:control}{G}
+\ReaderUse{sec:onecount}{sec:control}{\beta}
+\ReaderUse{sec:onecount}{sec:control}{\xi}
+\ReaderUse{sec:onecount}{sec:control}{E_\pm}
+\ReaderUse{sec:onecount}{sec:control}{y}
+\ReaderUse{sec:onecount}{sec:smallp}{p}
+\ReaderUse{sec:onecount}{sec:smallp}{r}
+\ReaderUse{sec:onecount}{sec:smallp}{F_p}
+\ReaderUse{sec:onecount}{sec:smallp}{y_p}
+\ReaderUse{sec:onecount}{sec:smallp}{N(\infty)}
+\ReaderSymbol{sec:onecount}{L}{Length of the window}{Positive real number}{Length of the time window on the logarithmic clock.}{}{eq:nu}
+\ReaderUse{sec:onecount}{sec:control}{N}
+\ReaderUse{sec:onecount}{paper-start}{t}
+\ReaderSymbol{sec:onecount}{\nu_\beta}{Density of returns}{Nonnegative function}{Number of returns per unit of logarithmic time for the inverse-square law at coupling $g$ and constant turning speed $\beta$.}{}{eq:nu}
+\ReaderAlias{sec:onecount}{\nu_\beta}{\nu_\beta(g),\nu_B(g),\nu_0(g),\nu_B,\nu_0,\nu_{\beta_c}(g)}
+\ReaderSymbol{sec:onecount}{g_\times}{Crossing point}{Real number}{The only coupling with $1/4<g\le9/4$ at which turning at the speed limit and fixed axes give the same density of returns, at $\kappa=1/9$.}{}{prop:reversal}
+\ReaderSymbol{sec:onecount}{\mathcal I_\beta}{Local count integral}{Nonnegative function}{Integral of the density of returns over a Gaussian envelope of height $r$.}{}{eq:I}
+\ReaderAlias{sec:onecount}{\mathcal I_\beta}{\mathcal I_\beta(r),\mathcal I_0,\mathcal I_B,\mathcal I_0(r),\mathcal I_{3/4}(r)}
+\ReaderSymbol{sec:onecount}{\vartheta_p}{Orientation history}{Real function of log time}{Orientation history chosen for the exponent $p$.}{}{thm:local}
+\ReaderAlias{sec:onecount}{\vartheta_p}{\vartheta_p',\vartheta_p'(y)}
+\ReaderSymbol{sec:onecount}{A_p}{Active interval}{Interval of log time}{Log times at which the effective strength exceeds $1/4$.}{}{thm:local}
+\ReaderSymbol{proof-prop:reversal}{X}{Squared frequency}{Nonnegative real number}{$X=\xi^2$.}{}{prop:reversal}
+\ReaderSymbol{proof-prop:reversal}{X_1}{Smaller root}{Real number}{Smaller root of $P$. It is positive for $27/64<g<13/16$.}{}{prop:reversal}
+\ReaderSymbol{proof-prop:reversal}{X_2}{Larger root}{Real number}{Larger root of $P$.}{}{prop:reversal}
+\ReaderSymbol{proof-prop:reversal}{P}{Product of the bands}{Polynomial}{$E_+E_-$ as a quadratic polynomial in $X$.}{}{prop:reversal}
+\ReaderAlias{proof-prop:reversal}{P}{P(X)}
+\ReaderSymbol{proof-prop:reversal}{c_g}{Constant term}{Real number}{Constant term of $P$.}{}{prop:reversal}
+
+% Section 5
+\ReaderUse{sec:bulk}{paper-start}{t}
+\ReaderUse{sec:bulk}{sec:intro}{\pi}
+\ReaderUse{sec:bulk}{sec:control}{e}
+\ReaderUse{sec:bulk}{sec:onecount}{O}
+\ReaderUse{sec:bulk}{sec:onecount}{o}
+\ReaderUse{sec:bulk}{sec:onecount}{x}
+\ReaderSymbol{sec:bulk}{O_{p,\kappa}}{Order symbol}{Notation}{As $O$, with a constant that depends only on $p$ and $\kappa$, and not on the orientation.}{}{thm:bulk}
+\ReaderSymbol{sec:bulk}{\Gamma}{Gamma function}{Function}{Euler's Gamma function.}{}{eq:optical}
+\ReaderUse{sec:bulk}{sec:intro}{g}
+\ReaderUse{sec:bulk}{sec:intro}{\kappa}
+\ReaderUse{sec:bulk}{sec:intro}{q}
+\ReaderUse{sec:bulk}{sec:intro}{Q}
+\ReaderUse{sec:bulk}{sec:smallp}{p}
+\ReaderUse{sec:bulk}{sec:smallp}{\varepsilon}
+\ReaderUse{sec:bulk}{sec:smallp}{r}
+\ReaderUse{sec:bulk}{sec:smallp}{N(\infty)}
+\ReaderUse{sec:bulk}{sec:smallp}{\Lambda}
+\ReaderUse{sec:bulk}{sec:control}{\xi}
+\ReaderUse{sec:bulk}{sec:control}{E_\pm}
+\ReaderUse{sec:bulk}{sec:onecount}{\nu_\beta}
+\ReaderUse{sec:bulk}{sec:onecount}{\mathcal I_\beta}
+\ReaderSymbol{sec:bulk}{c_*}{Coefficient of the logarithm}{Nonzero real number}{Coefficient of $\log\Lambda$ in the return count of the rocking histories, for $p=1$.}{$|c_*|<1/(2\pi)$}{eq:sharp-main}
+
+% Section 6
+\ReaderUse{sec:quartic}{sec:intro}{g}
+\ReaderUse{sec:quartic}{sec:intro}{\pi}
+\ReaderUse{sec:quartic}{sec:control}{e}
+\ReaderUse{sec:quartic}{sec:onecount}{O}
+\ReaderUse{sec:quartic}{paper-start}{t}
+\ReaderSymbol{sec:quartic}{\mu}{Eigenvalue parameter}{Real number}{Parameter in the beam equation $f''''=\mu f$.}{}{thm:beam}
+\ReaderUse{sec:quartic}{sec:control}{G}
+\ReaderUse{sec:quartic}{sec:control}{E_\pm}
+\ReaderUse{sec:quartic}{sec:control}{y}
+\ReaderUse{sec:quartic}{sec:onecount}{\nu_\beta}
+\ReaderSymbol{sec:quartic}{f}{Beam mode}{Real function on $(0,1)$}{Shape of the beam, zero with its slope at both ends.}{}{thm:beam}
+\ReaderAlias{sec:quartic}{f}{f',f''''}
+\ReaderSymbol{sec:quartic}{k}{Root variable}{Real number}{Variable of the equation $\cosh k\cos k=1$.}{}{eq:first}
+\ReaderSymbol{sec:quartic}{j}{Index}{Positive integer}{Position of a threshold or eigenvalue in increasing order.}{}{thm:beam}
+\ReaderUse{sec:quartic}{sec:intro}{\kappa}
+\ReaderUse{sec:quartic}{sec:control}{B}
+\ReaderUse{sec:quartic}{sec:control}{\beta}
+\ReaderUse{sec:quartic}{sec:control}{\beta_c}
+\ReaderUse{sec:quartic}{sec:control}{\xi}
+\ReaderUse{sec:quartic}{sec:control}{w}
+\ReaderUse{sec:quartic}{sec:control}{N}
+\ReaderUse{sec:quartic}{sec:control}{T_1}
+\ReaderUse{sec:quartic}{sec:smallp}{p}
+\ReaderSymbol{sec:quartic}{g_c}{Threshold at the critical speed}{Real number}{$g_c=G(\beta_c)=1/4+\beta_c^2$.}{}{sec:quartic}
+\ReaderSymbol{sec:quartic}{u}{First component}{Real function}{Component of $w$ along the stiff axis.}{}{eq:square}
+\ReaderAlias{sec:quartic}{u}{u'}
+\ReaderSymbol{sec:quartic}{v}{Second component}{Real function}{Component of $w$ along the soft axis.}{}{eq:square}
+\ReaderAlias{sec:quartic}{v}{v'}
+\ReaderSymbol{sec:quartic}{L}{Length of the window}{Positive real number}{Length of the time window on the logarithmic clock.}{}{eq:density}
+\ReaderSymbol{sec:quartic}{\nu}{Density of returns}{Nonnegative real number}{Number of returns per unit of logarithmic time at the critical speed.}{}{eq:density}
+\ReaderSymbol{sec:quartic}{g_j}{Thresholds of a window}{Positive real numbers}{$g_j(L)$ is the $j$th coupling threshold for returns before $e^L$, for a launch at $t=1$ and axes turning at the critical speed.}{}{thm:beam}
+\ReaderAlias{sec:quartic}{g_j}{g_j(L),g_1(L)}
+\ReaderSymbol{sec:quartic}{\mu_j}{Beam eigenvalues}{Positive real numbers}{Eigenvalues of $f''''=\mu f$ on $(0,1)$ with clamped ends.}{}{thm:beam}
+\ReaderAlias{sec:quartic}{\mu_j}{\mu_1}
+\ReaderSymbol{sec:quartic}{k_1}{Clamped-beam number}{Real number}{First positive root of $\cosh k\cos k=1$, about $4.73$. Its fourth power is $\mu_1$.}{}{eq:first}
+\ReaderSymbol{sec:quartic}{\eta}{Scaled detuning}{Real number}{$\eta=L^2\Delta_\beta$.}{}{sec:first}
+\ReaderSymbol{sec:quartic}{\Delta_\beta}{Detuning}{Real number}{$(1-\kappa)/4-(3+\kappa)\beta^2$, which vanishes at the critical speed.}{}{sec:first}
+\ReaderSymbol{sec:quartic}{g_0}{Threshold at zero frequency}{Real number}{$1/4+\beta^2$.}{}{sec:first}
+\ReaderSymbol{sec:quartic}{z}{Scaled excess}{Real number}{$z=L^4(g-g_0)$.}{}{sec:first}
+
+% Section 7
+\ReaderUse{sec:broader}{paper-start}{t}
+\ReaderUse{sec:broader}{sec:intro}{g}
+\ReaderUse{sec:broader}{sec:intro}{\kappa}
+\ReaderSymbol{sec:broader}{Q}{Stiffness with a varying ratio}{Positive definite $2\times2$ matrix function}{Never increases, and its larger eigenvalue is $t^{-2}$. The ratio of its eigenvalues may change.}{}{conj:ceiling}
+\ReaderAlias{sec:broader}{Q}{Q(t),Q'}
+\ReaderUse{sec:broader}{sec:intro}{\preceq}
+\ReaderSymbol{sec:broader}{x}{Solution}{Vector in $\R^2$}{Solution of $x''+K(t)x=0$. For light it is the sideways displacement of a ray from the axis of the rod.}{}{sec:broader}
+\ReaderAlias{sec:broader}{x}{x''}
+\ReaderSymbol{sec:broader}{d^2/dt^2}{Second derivative}{Differential operator}{Second derivative with respect to $t$.}{}{sec:broader}
+\ReaderSymbol{sec:broader}{\theta}{Angle of rotation}{Real number}{Angle through which the axes of $K$ are rotated.}{}{eq:minkowski}
+\ReaderSymbol{sec:broader}{K}{Coefficient of the equation}{Symmetric $2\times2$ matrix function}{Coefficient in $x''+K(t)x=0$: stiffness, focusing strength, depth of a well, or curvature.}{}{sec:broader}
+\ReaderAlias{sec:broader}{K}{K(t),K'}
+\ReaderSymbol{sec:broader}{T}{Average eigenvalue}{Real number}{Half the trace of $K$, the time coordinate of the light cone.}{}{eq:minkowski}
+\ReaderAlias{sec:broader}{T}{T'}
+\ReaderSymbol{sec:broader}{X}{First space coordinate}{Real number}{Half the difference of the diagonal entries of $K$.}{}{eq:minkowski}
+\ReaderAlias{sec:broader}{X}{X'}
+\ReaderSymbol{sec:broader}{Y}{Second space coordinate}{Real number}{Entry of $K$ off the diagonal.}{}{eq:minkowski}
+\ReaderAlias{sec:broader}{Y}{Y'}
+\ReaderSymbol{sec:broader}{R}{Half the difference of the eigenvalues}{Nonnegative real number}{$R=\sqrt{X^2+Y^2}$, the distance from the axis of the cone.}{}{eq:minkowski}
+
+% Previous work and open questions
+\ReaderSymbol{sec:previous}{q}{Half the order of a band edge}{Positive integer}{A band edge of order $2q$ gives the exponent $1/(2q)$.}{}{sec:previous}
+\ReaderUse{sec:previous}{sec:onecount}{\nu_\beta}
+\ReaderUse{sec:previous}{sec:intro}{g}
+\ReaderUse{sec:questions}{sec:smallp}{p}
+\ReaderUse{sec:questions}{sec:smallp}{r}
+
+% Appendix A
+\ReaderUse{app:phase}{sec:control}{N}
+\ReaderUse{app:phase}{sec:intro}{\pi}
+\ReaderUse{app:phase}{sec:control}{e}
+\ReaderUse{app:phase}{sec:onecount}{O}
+\ReaderUse{app:phase}{sec:onecount}{o}
+\ReaderUse{app:phase}{paper-start}{t}
+\ReaderUse{app:phase}{sec:intro}{\preceq}
+\ReaderSymbol{app:phase}{\Gamma}{Incomplete gamma function}{Function}{$\Gamma(a,x)=\int_x^\infty v^{a-1}e^{-v}\dd v$.}{}{app:phase}
+\ReaderUse{app:phase}{sec:smallp}{N(\infty)}
+\ReaderSymbol{app:phase}{\succeq}{Loewner order}{Relation between symmetric matrices}{$A\succeq C$ means that $A-C$ is positive semidefinite.}{}{app:phase}
+\ReaderSymbol{app:phase}{\succ}{Strict Loewner order}{Relation between symmetric matrices}{$A\succ C$ means that $A-C$ is positive definite.}{}{app:phase}
+\ReaderSymbol{app:phase}{x}{Displacement}{Vector in $\R^d$}{Solution of $x''+Px=0$.}{}{lem:phase}
+\ReaderAlias{app:phase}{x}{x''}
+\ReaderSymbol{app:phase}{I}{Identity}{$d\times d$ matrix}{Identity matrix.}{}{lem:phase}
+\ReaderUse{app:phase}{sec:control}{i}
+\ReaderUse{app:sharp}{sec:control}{B}
+\ReaderUse{app:sharp}{sec:control}{s}
+\ReaderSymbol{app:phase}{U}{First normalized frame}{Matrix function}{$U=SY$. It is singular exactly at a return.}{}{lem:phase}
+\ReaderAlias{app:phase}{U}{U'}
+\ReaderSymbol{app:phase}{V}{Second normalized frame}{Matrix function}{$V=S^{-1}Y'$.}{}{lem:phase}
+\ReaderAlias{app:phase}{V}{V'}
+\ReaderSymbol{app:phase}{h}{Time after the launch}{Small positive number}{$h=t-t_0$.}{}{lem:phase}
+\ReaderSymbol{app:phase}{u}{Scaled time}{Nonnegative real number}{$u=\varepsilon^{1/p}t$.}{}{app:phase}
+\ReaderSymbol{app:phase}{U_\Lambda}{End of the main window}{Positive real number}{$(4\log\Lambda)^{1/p}$.}{}{app:phase}
+\ReaderSymbol{app:sharp}{Z_0}{Freeze point}{Positive real number}{Large fixed value of $\zeta$ below which the axes are held fixed.}{}{eq:rocking}
+\ReaderSymbol{app:sharp}{Z_f}{Complex frame}{Complex matrix}{$Z_f=V+iU$ for a real solution frame of the equation for $w$.}{}{prop:sharp}
+\ReaderUse{app:phase}{sec:control}{t_0}
+\ReaderSymbol{app:phase}{Y}{Launch matrix}{$d\times d$ matrix function}{Solution of $Y''+PY=0$ with $Y(t_0)=0$ and $Y'(t_0)=I$.}{}{lem:phase}
+\ReaderAlias{app:phase}{Y}{Y'}
+\ReaderUse{app:phase}{sec:control}{T}
+\ReaderUse{app:phase}{sec:intro}{\kappa}
+\ReaderUse{app:phase}{sec:intro}{R}
+\ReaderUse{app:phase}{sec:intro}{D}
+\ReaderUse{app:phase}{sec:smallp}{p}
+\ReaderUse{app:phase}{sec:smallp}{\Lambda}
+\ReaderSymbol{app:phase}{P}{Stiffness}{Positive definite matrix function}{Coefficient of $x''+Px=0$, which never increases. In the proof of Theorem~\ref{thm:bulk} it is $\Lambda^2e^{-u^p}RDR^*$ in scaled time $u$.}{}{lem:phase}
+\ReaderAlias{app:phase}{P}{P(t),P(t_0),P(T)}
+\ReaderSymbol{app:phase}{d}{Dimension}{Positive integer}{Size of the matrix $P$.}{}{lem:phase}
+\ReaderSymbol{app:phase}{\gamma}{Bound on the condition number}{Real number}{Upper bound on the ratio of the greatest to the least eigenvalue of $P(t)$.}{$\gamma\ge1$}{lem:phase}
+\ReaderSymbol{app:phase}{S}{Fourth root of the stiffness}{Positive definite matrix function}{$S=P^{1/4}$.}{}{lem:phase}
+\ReaderAlias{app:phase}{S}{S',S^{-1}}
+\ReaderSymbol{app:phase}{\Omega}{Frequency matrix}{Positive definite matrix function}{$\Omega=S^2=\sqrt P$.}{}{lem:phase}
+\ReaderSymbol{app:phase}{Z}{Complex frame}{Invertible complex matrix}{$Z=V+iU$.}{}{lem:phase}
+\ReaderSymbol{app:phase}{\varphi}{Phase}{Real function}{Continuous choice of $\arg\det Z$, zero at the launch.}{}{lem:phase}
+\ReaderSymbol{proof-lem:phase}{A}{Logarithmic derivative}{$d\times d$ matrix function}{$A=S'S^{-1}$.}{}{lem:phase}
+\ReaderAlias{proof-lem:phase}{A}{A^*}
+\ReaderSymbol{proof-lem:phase}{C}{Unitary matrix of the frame}{Unitary $d\times d$ matrix}{$C=\overline Z Z^{-1}$.}{}{lem:phase}
+\ReaderSymbol{proof-lem:phase}{M}{Rate of loss}{Positive semidefinite matrix function}{$M=-S^{-1/2}S'S^{-1/2}$. Its trace is $-(\log\det S)'$.}{}{lem:phase}
+\ReaderSymbol{proof-lem:phase}{\tau}{Homotopy parameter}{Real number}{Takes the unscaled frame $(Y,Y')$ at $\tau=0$ to $(U,V)$ at $\tau=1$.}{$0\le\tau\le1$}{lem:phase}
+\ReaderSymbol{proof-lem:phase}{c}{Coefficient vector}{Vector in $\mathbb C^d$}{A vector to which the frames are applied. In the crossing form $Yc=0$.}{}{lem:phase}
+\ReaderSymbol{proof-thm:bulk}{f}{Test function on the tail}{Function on $[U_\Lambda,\infty)$}{Test with $f(U_\Lambda)=0$ and a square-integrable derivative.}{}{app:phase}
+\ReaderAlias{proof-thm:bulk}{f}{f'}
+\ReaderAlias{app:phase}{\varphi}{\varphi',\varphi(T),\varphi(t_0)}
+\ReaderSymbol{proof-lem:phase}{\varphi_\tau}{Phase along the homotopy}{Real function}{Continuous phase of the determinant of $S^{-\tau}Y'+iS^\tau Y$, zero at the launch. $\varphi_1=\varphi$.}{}{lem:phase}
+\ReaderAlias{proof-lem:phase}{\varphi_\tau}{\varphi_\tau(T),\varphi_\tau(t_0),\varphi_1}
+\ReaderSymbol{app:sharp}{\zeta}{Remaining optical coordinate}{Positive real number}{$\zeta=2\Lambda e^{-u/2}$.}{}{eq:rocking}
+\ReaderSymbol{app:sharp}{c}{Chirp}{Nonzero real number}{Half the coefficient of $\log\zeta$ in the phase of the rocking. The logarithmic term of the count is $(2c/\pi)\log\Lambda$.}{$0<|c|<b$}{eq:rocking}
+\ReaderSymbol{app:sharp}{v}{Coordinates in the frame}{Nonzero vector in $\R^2$}{Real coordinates of a vector of the plane in the frame $F$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{b}{Strength of the resonance}{Positive real number}{$b=(1-s^2)A/(4\sqrt s)$.}{}{eq:rocking}
+\ReaderSymbol{app:sharp}{A}{Rocking amplitude}{Positive real number}{The rocking angle has amplitude $A/\zeta$.}{$A(1+s)<B$}{eq:rocking}
+\ReaderSymbol{app:sharp}{\mathcal L}{Averaged generator}{Real-linear map of $\mathbb C^2$}{$\mathcal Ld=-icd-ibS\bar d$.}{}{prop:sharp}
+\ReaderUse{app:sharp}{sec:control}{I}
+\ReaderUse{app:sharp}{sec:control}{\R}
+\ReaderUse{app:sharp}{sec:bulk}{c_*}
+\ReaderUse{app:sharp}{sec:smallp}{\varepsilon}
+\ReaderSymbol{app:sharp}{\theta}{Rocking angle}{Real function}{Orientation $\theta_\Lambda$ of the axes, a small rocking in resonance with the motion.}{}{eq:rocking}
+\ReaderAlias{app:sharp}{\theta}{\theta_\Lambda}
+\ReaderSymbol{app:sharp}{u_0}{Start of the tail}{Real number}{$u_0=2\log(2\Lambda/Z_0)$, the scaled time at which $\zeta=Z_0$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{x}{Displacement}{Vector function of $\zeta$}{$x=\zeta^{-1/2}w$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{w}{Rescaled displacement}{Vector function of $\zeta$}{$w=\zeta^{1/2}x$.}{}{app:sharp}
+\ReaderAlias{app:sharp}{w}{w_\zeta,w_{\zeta\zeta}}
+\ReaderSymbol{app:sharp}{Z}{End of the interval}{Positive real number}{$Z=2\Lambda$, the value of $\zeta$ at the launch.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{K}{Frequency matrix}{$2\times2$ matrix}{$K=\diag(1,s)$, the frequencies of the two axes in $\zeta$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{U}{First normalized frame}{Real matrix function}{$U=K^{1/2}w$ for a real frame of solutions $w$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{V}{Second normalized frame}{Real matrix function}{$V=K^{-1/2}w_\zeta$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{W}{Normalized perturbation}{Symmetric $2\times2$ matrix function}{$W=K^{-1/2}(RDR^*-D+I/(4\zeta^2))K^{-1/2}$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{S}{Exchange of the components}{$2\times2$ matrix}{Exchanges the two coordinates.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{a_f}{Frame in the interaction picture}{Complex matrix function}{$Z_f=e^{iK\zeta}a_f$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{d_f}{Frame without the slow phase}{Complex matrix function}{$a_f=e^{ic\log\zeta}d_f$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{e_f}{Averaged frame}{Complex matrix function}{$d_f=(I+T)e_f$. The oscillating terms of order $1/\zeta$ are removed.}{}{app:sharp}
+\ReaderAlias{app:sharp}{e_f}{e_f'}
+\ReaderSymbol{app:sharp}{d}{Argument of the generator}{Vector in $\mathbb C^2$}{Vector on which $\mathcal L$ acts.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{T}{Oscillating correction}{Real-linear map of $\mathbb C^2$}{Primitive from infinity of the oscillatory coefficients, of order $\zeta^{-1}$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{\omega}{Frequency of a remaining term}{Nonzero real number}{Frequency in $\zeta$ of an oscillatory coefficient.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{\nu}{Logarithmic frequency}{Real number}{Exponent in the factor $\zeta^{i\nu}$ of an oscillatory coefficient.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{\tau}{Logarithmic coordinate}{Real number}{$\tau=\log\zeta$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{\tau_0}{Start}{Real number}{Large value of $\tau$ from which the graph is followed.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{\mu}{Growth rate}{Positive real number}{$\mu=\sqrt{b^2-c^2}$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{E_+}{Expanding space}{Real plane in $\mathbb C^2$}{Eigenspace of $\mathcal L$ with rate $\mu$. It is Lagrangian.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{E_-}{Contracting space}{Real plane in $\mathbb C^2$}{Eigenspace of $\mathcal L$ with rate $-\mu$. It is Lagrangian.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{C}{Graph of a plane}{Linear map from $E_+$ to $E_-$}{Its graph is a real plane near $E_+$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{Z_*}{Comparison frame}{Complex matrix function}{The solution frame whose plane, after the changes of variable, approaches the expanding space $E_+$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{Z_D}{Dirichlet frame}{Complex matrix function}{Frame of the solutions that vanish at $\zeta=Z_0$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{Z_j}{Either frame}{Complex matrix function}{$Z_D$ or $Z_*$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{\mathcal U_j}{Unitary matrix of a frame}{Symmetric unitary $2\times2$ matrix}{$\mathcal U_j=Z_j\bar Z_j^{-1}$, for the Dirichlet frame or the comparison frame.}{}{app:sharp}
+\ReaderAlias{app:sharp}{\mathcal U_j}{\mathcal U_D,\mathcal U_*}
+\ReaderSymbol{app:sharp}{\Phi}{Unitary phase factor}{Unitary $2\times2$ matrix}{$\Phi=e^{iK\zeta}e^{ic\log\zeta}$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{\eta}{Common phase}{Real number}{Small angle that makes the initial plane transverse to the Dirichlet plane.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{F}{Real frame}{Complex $2\times2$ matrix}{Its columns are a real basis of $\Phi E_+$ at $\zeta=Z_0$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{F_+}{Basis of the expanding space}{Complex $2\times2$ matrix}{Its columns are a fixed real basis of $E_+$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{\alpha}{First coefficient vector}{Vector in $\R^2$}{Real part of a vector $\alpha+i\beta$ in the kernel of $F_+$, shown to be zero.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{\beta}{Second coefficient vector}{Vector in $\R^2$}{Imaginary part of a vector $\alpha+i\beta$ in the kernel of $F_+$, shown to be zero.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{y}{Common image}{Vector in $\mathbb C^2$}{Common value of $\mathcal U_D\bar z$ and $\mathcal U_*\bar z$.}{}{app:sharp}
+\ReaderSymbol{app:sharp}{z}{Vector of the relation}{Vector in $\mathbb C^2$}{The plane of $Z_j$ consists of the $z$ with $z=\mathcal U_j\bar z$.}{}{app:sharp}
+
+% Appendix B
+\ReaderUse{app:control}{sec:intro}{\kappa}
+\ReaderUse{app:control}{sec:intro}{\pi}
+\ReaderUse{app:control}{sec:control}{e}
+\ReaderUse{app:control}{sec:onecount}{O}
+\ReaderUse{app:control}{paper-start}{t}
+\ReaderUse{app:control}{sec:intro}{q}
+\ReaderUse{app:control}{sec:smallp}{\varepsilon}
+\ReaderUse{app:control}{sec:smallp}{j}
+\ReaderUse{app:control}{sec:control}{I}
+\ReaderUse{app:control}{sec:control}{T}
+\ReaderUse{app:control}{sec:control}{f}
+\ReaderUse{app:control}{sec:control}{\psi}
+\ReaderUse{app:control}{sec:control}{\vartheta}
+\ReaderUse{app:control}{sec:control}{a_0}
+\ReaderUse{app:control}{sec:control}{b_0}
+\ReaderUse{app:control}{sec:control}{\beta_c}
+\ReaderUse{app:control}{sec:control}{e_1}
+\ReaderUse{app:control}{sec:control}{H_0^1}
+\ReaderSymbol{app:local}{H^1_0}{Sobolev space}{Function space}{Functions in $H^1$ of the window that vanish at both of its ends.}{}{app:local}
+\ReaderUse{app:control}{sec:control}{\R}
+\ReaderSymbol{app:control}{\partial_y}{Derivative in log time}{Differential operator}{Derivative with respect to $y$.}{}{lem:halfline}
+\ReaderSymbol{app:example}{\partial_x}{Derivative in rescaled log time}{Differential operator}{Derivative with respect to $x$.}{}{app:example}
+\ReaderSymbol{app:local}{\partial_g}{Derivative in the coupling}{Differential operator}{Partial derivative with respect to $g$.}{}{app:local}
+\ReaderUse{app:control}{sec:intro}{\preceq}
+\ReaderUse{app:control}{app:phase}{\succeq}
+\ReaderSymbol{app:control}{H^1}{Sobolev space}{Function space}{Functions that are square integrable with their derivative.}{}{lem:halfline}
+\ReaderSymbol{app:control}{C_c^\infty}{Smooth compact tests}{Function space}{Infinitely differentiable functions with compact support.}{}{lem:halfline}
+\ReaderSymbol{app:control}{x}{Rescaled log time}{Real number}{$x=\sqrt p(y-y_p)$. On this scale the envelope is nearly $e^{-x^2}$.}{}{app:control}
+\ReaderSymbol{app:control}{\kappa_p}{Ratio for each exponent}{Real number}{Stiffness ratio chosen for the exponent $p$.}{$0<\kappa_p<1$}{app:control}
+\ReaderSymbol{app:control}{B_p}{Speed limit for each exponent}{Positive real number}{Speed limit at the ratio $\kappa_p$.}{}{app:control}
+\ReaderSymbol{app:control}{c}{Half-width of the window}{Positive real number}{Half-width, in the variable $x$, of a window with $re^{-c^2}>1/4$.}{}{app:control}
+\ReaderSymbol{app:control}{\delta}{Freezing time}{Positive real number}{The orientation is held constant for $t<\delta$.}{}{lem:halfline}
+\ReaderSymbol{app:control}{\gamma}{Margin}{Positive real number}{Lower bound for $rF_p-1/4$ on the window $|y-y_p|\le c/\sqrt p$.}{}{app:control}
+\ReaderSymbol{app:example}{s}{Variable of the estimate}{Real number}{The estimate holds for every real $s$.}{}{app:example}
+\ReaderUse{app:control}{sec:intro}{g}
+\ReaderUse{app:control}{sec:onecount}{\nu_\beta}
+\ReaderUse{app:control}{sec:onecount}{A_p}
+\ReaderUse{app:control}{sec:onecount}{\mathcal I_\beta}
+\ReaderUse{app:control}{sec:control}{E_\pm}
+\ReaderUse{app:control}{sec:control}{w}
+\ReaderUse{app:control}{sec:control}{\xi}
+\ReaderUse{app:control}{sec:control}{v}
+\ReaderUse{app:control}{sec:control}{k}
+\ReaderSymbol{app:control}{\kappa_0}{Limiting ratio}{Real number}{Limit of the ratios along a subsequence.}{$0\le\kappa_0\le1$}{app:control}
+\ReaderSymbol{app:local}{J}{Window}{Interval of log time}{Interval on which speed and coupling are constant or nearly so. In $Jw$ the letter is the quarter turn of the plane.}{}{app:local}
+\ReaderSymbol{app:local}{\rho}{Splitting parameter}{Real number}{Weight in the comparison of the turning speed $\vartheta_p'$ with the constant speed $\beta$.}{$0<\rho<1$}{app:local}
+\ReaderSymbol{app:local}{\delta_p}{Error of the speed}{Nonnegative real number}{$\sup_{A_p}|\vartheta_p'-\beta|$.}{}{app:local}
+\ReaderSymbol{app:local}{s}{Gaussian variable}{Real number}{$F_p=e^{-s^2}$, and $s$ has the sign of $x$.}{}{app:local}
+\ReaderSymbol{app:search}{E}{Growth per step}{Real number}{$E=e^{2h}$. Over one step $M$ can grow at most by this factor.}{}{app:search}
+\ReaderSymbol{app:search}{h}{Grid step}{Positive real number}{Distance between grid points in log time.}{}{app:search}
+\ReaderUse{app:control}{sec:intro}{R}
+\ReaderUse{app:control}{sec:intro}{D}
+\ReaderUse{app:control}{sec:control}{B}
+\ReaderUse{app:control}{sec:control}{G}
+\ReaderUse{app:control}{sec:control}{\beta}
+\ReaderUse{app:control}{sec:control}{y}
+\ReaderUse{app:control}{sec:smallp}{p}
+\ReaderUse{app:control}{sec:smallp}{r}
+\ReaderUse{app:control}{sec:smallp}{r_j}
+\ReaderUse{app:control}{sec:smallp}{y_p}
+\ReaderUse{app:control}{sec:smallp}{F_p}
+\ReaderUse{app:control}{sec:smallp}{N(\infty)}
+\ReaderSymbol{app:control}{H_0}{Free operator}{Self-adjoint operator on $L^2(\R)$}{$H_0=-\partial_y^2+1/4$, acting on each component.}{}{lem:halfline}
+\ReaderSymbol{app:control}{W}{Weight}{Matrix function of log time}{$W=F_p(y-y_p)RDR^*$.}{}{lem:halfline}
+\ReaderSymbol{app:control}{\alpha_f}{Freeze level}{Real number}{Sets the log time $y_0$ before which the axes are held fixed.}{$2\beta/B<\alpha_f<2$}{app:control}
+\ReaderSymbol{app:control}{y_0}{Freeze time}{Real number}{Log time at which the axes start to turn, $y_0=y_p+p^{-1}\log(\alpha_f/2)$.}{}{app:control}
+\ReaderSymbol{app:local}{\ell}{Window length}{Positive real number}{Length of a window of log time. When $A_p$ is cut into windows it is the greatest length allowed, $Cp^{-1/2}/m$.}{}{app:local}
+\ReaderSymbol{app:local}{m}{Number of windows}{Positive integer}{Number of windows on each side of the peak.}{}{app:local}
+\ReaderSymbol{app:local}{C}{Constant}{Positive real number}{Constant in the bound for the length of $A_p$. It does not depend on $p$ or $m$.}{}{app:local}
+\ReaderSymbol{app:local}{H^1_{\rm per}}{Periodic Sobolev space}{Function space}{Functions in $H^1$ of the window with equal values at its two ends.}{}{app:local}
+\ReaderSymbol{app:local}{LDL^*}{Block factorization}{Matrix product}{Factorization of the discretized operator with block diagonal middle factor $D$. The number of its negative pivots is the negative index.}{}{app:local}
+\ReaderSymbol{app:local}{dx/ds}{Derivative}{Real function}{Derivative of $x$ with respect to $s$.}{}{app:local}
+\ReaderUse{app:local}{sec:onecount}{\vartheta_p}
+\ReaderSymbol{app:search}{M}{Rescaled stiffness}{Positive definite matrix function}{$M(y)=t^2Q$, periodic in $y$ up to a rotation. $M_i$ is its value at the $i$th grid point.}{}{app:search}
+\ReaderAlias{app:search}{M}{M(y),M_i,M_{i+1}}
+\ReaderUse{app:search}{sec:broader}{Q}
+\ReaderSymbol{app:search}{\kappa_i}{Ratio at a grid point}{Real number}{Ratio of the smaller to the larger eigenvalue of $M_i$.}{}{app:search}
+\ReaderAlias{app:search}{\kappa_i}{\kappa_{i+1}}
+\ReaderSymbol{app:search}{\delta}{Relative turn}{Real number}{Angle through which the axes turn between neighboring grid points.}{}{app:search}
+
+% Appendix C
+\ReaderUse{app:limits}{sec:control}{\beta_c}
+\ReaderUse{app:limits}{sec:control}{B}
+\ReaderUse{app:limits}{sec:quartic}{u}
+\ReaderUse{app:limits}{sec:quartic}{v}
+\ReaderSymbol{app:windows}{g_0}{Threshold at zero frequency}{Real number}{$g_0(L)=1/4+\beta_L^2$.}{}{prop:detune}
+\ReaderAlias{app:windows}{g_0}{g_0(L)}
+\ReaderUse{app:limits}{sec:control}{y}
+\ReaderUse{app:limits}{sec:quartic}{j}
+\ReaderUse{app:limits}{sec:onecount}{O}
+\ReaderUse{app:limits}{sec:onecount}{o}
+\ReaderUse{app:limits}{sec:intro}{g}
+\ReaderUse{app:limits}{sec:control}{e}
+\ReaderUse{app:limits}{sec:control}{\R}
+\ReaderUse{app:limits}{sec:smallp}{r}
+\ReaderUse{app:limits}{sec:smallp}{y_p}
+\ReaderUse{app:limits}{sec:control}{H_0^1}
+\ReaderUse{app:limits}{app:control}{H^1}
+\ReaderSymbol{app:limits}{H_0^2}{Clamped functions}{Function space}{Functions that are square integrable with their first two derivatives and vanish with their slope at both ends.}{}{app:windows}
+\ReaderSymbol{app:limits}{x}{Rescaled log time}{Real number}{$x=hy$, or $h(y-y_p)$ in Appendix~\ref{app:envelope}.}{}{app:limits}
+\ReaderSymbol{app:windows}{\beta_L}{Turning speed}{Real number}{Constant speed chosen for the window of length $L$, with $\beta_L\to\beta_c$.}{}{prop:detune}
+\ReaderSymbol{app:windows}{\partial_s}{Derivative along the beam}{Differential operator}{Derivative with respect to the coordinate $s$ on $(0,1)$.}{}{prop:detune}
+\ReaderSymbol{proof-prop:detune}{\Delta_{\beta_L} L^2}{Scaled detuning}{Real number}{$L^2[(1-\kappa)/4-(3+\kappa)\beta_L^2]$, which tends to $\eta$.}{}{prop:detune}
+\ReaderSymbol{proof-prop:detune}{L^2}{Square-integrable functions}{Function space}{Square-integrable functions on $(0,1)$.}{}{prop:detune}
+\ReaderSymbol{app:windows}{Z}{Penalized residual}{Function}{$Z=(f'-2\beta_Lb)/h$.}{}{prop:detune}
+\ReaderSymbol{app:envelope}{Z_p}{Penalized residual}{Function}{$Z_p=(f'-2\beta_pb)/h$.}{}{thm:cross}
+\ReaderSymbol{app:envelope}{\Delta_p}{Detuning}{Real number}{$(1-\kappa)/4-(3+\kappa)\beta_p^2$.}{}{thm:cross}
+\ReaderSymbol{app:envelope}{f_*}{Limit of the first component}{Function}{Limit of the first components along a subsequence.}{}{thm:cross}
+\ReaderAlias{app:envelope}{f_*}{f_*',f_*''}
+\ReaderSymbol{app:envelope}{b_*}{Limit of the second component}{Function}{Weak limit of the second components, with $f_*'=2\beta_cb_*$.}{}{thm:cross}
+\ReaderUse{app:limits}{sec:quartic}{g_c}
+\ReaderUse{app:limits}{sec:quartic}{L}
+\ReaderUse{app:windows}{sec:quartic}{g_j}
+\ReaderSymbol{app:windows}{g_j(L,\beta_L)}{Thresholds of a window}{Positive real numbers}{The $j$th coupling threshold for returns before $e^L$, for a launch at $t=1$ and axes turning at speed $\beta_L$.}{}{prop:detune}
+\ReaderUse{app:limits}{sec:quartic}{\mu_j}
+\ReaderUse{app:limits}{sec:quartic}{k_1}
+\ReaderSymbol{app:windows}{\eta}{Scaled detuning}{Real number}{Limit of $L^2[(1-\kappa)/4-(3+\kappa)\beta_L^2]$ as $L\to\infty$.}{}{prop:detune}
+\ReaderSymbol{app:envelope}{\eta}{Scaled detuning}{Real number}{Limit of $\Delta_p/p^{1/3}$ as $p\downarrow0$.}{}{thm:cross}
+\ReaderUse{app:limits}{sec:smallp}{p}
+\ReaderUse{app:limits}{sec:smallp}{F_p}
+\ReaderUse{app:limits}{sec:smallp}{r_j}
+\ReaderUse{app:limits}{sec:intro}{\kappa}
+\ReaderSymbol{app:limits}{h}{Scale}{Small positive number}{Factor by which log time is rescaled: $L^{-1}$ in Appendix~\ref{app:windows}, $p^{1/6}$ in Appendix~\ref{app:envelope}.}{}{app:limits}
+\ReaderSymbol{app:limits}{f}{Rescaled first component}{Function}{$u=f(x)$.}{}{app:limits}
+\ReaderAlias{app:limits}{f}{f',f''}
+\ReaderSymbol{app:limits}{b}{Rescaled second component}{Function}{$v=hb(x)$.}{}{app:limits}
+\ReaderAlias{app:limits}{b}{b'}
+\ReaderSymbol{app:limits}{\lambda_j}{Eigenvalues of the limit}{Real numbers}{$j$th eigenvalue of the operator in parentheses, with multiplicity.}{}{prop:detune}
+\ReaderSymbol{app:envelope}{r_0}{Threshold at zero frequency}{Real number}{$r_0(p)=1/4+\beta_p^2$.}{}{thm:cross}
+\ReaderAlias{app:envelope}{r_0}{r_0(p)}
+\ReaderSymbol{app:envelope}{\beta_p}{Turning speed}{Real number}{Constant speed in log time chosen for the exponent $p$, with $\beta_p\to\beta_c$.}{}{thm:cross}
+\ReaderSymbol{app:envelope}{V_p}{Rescaled envelope potential}{Nonnegative function}{$(1-F_p(x/h))/h^4$.}{}{eq:scaled}
+\ReaderSymbol{app:envelope}{\partial_\xi}{Derivative in frequency}{Differential operator}{Derivative with respect to $\xi$.}{}{thm:cross}
+\ReaderSymbol{app:envelope}{\xi}{Frequency}{Real number}{Fourier variable of the rescaled log time $x$.}{}{thm:cross}
+\ReaderSymbol{app:envelope}{z}{Scaled excess}{Real number}{$r=r_0+p^{2/3}z$.}{}{thm:cross}
+\ReaderSymbol{app:envelope}{\mathcal E_p}{Scaled energy}{Quadratic form in $f$ and $b$}{Numerator of the rescaled quotient, after $r_0$ times the weighted mass is subtracted.}{}{eq:scaled}
+\ReaderSymbol{app:envelope}{c}{Constant}{Positive real number}{A constant that does not depend on $p$ or $x$. Its value may change from one use to the next.}{}{app:envelope}
+\ReaderSymbol{app:envelope}{C}{Constant}{Positive real number}{A constant that does not depend on $p$.}{}{app:envelope}
+\ReaderSymbol{app:envelope}{H^2}{Sobolev space}{Function space}{Functions that are square integrable with their first two derivatives.}{}{app:envelope}
+\ReaderSymbol{app:envelope}{L^2(x^2\dd x)}{Weighted space}{Function space}{Functions $f$ for which $xf$ is square integrable.}{}{app:envelope}
+\ReaderSymbol{proof-thm:cross}{L^2}{Square-integrable functions}{Function space}{Square-integrable functions of the rescaled log time.}{}{app:envelope}

@@ -1,0 +1,807 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta,calc}
+\usepgfplotslibrary{groupplots,fillbetween}
+\pgfplotsset{compat=1.18}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{ochre}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ind}{\operatorname{ind}_{-}}
+% Fixed axes are solid and blue, turning axes dashed and red, so that both read in grey.
+\pgfplotsset{
+  fixed/.style={blue,line width=1.1pt},
+  turning/.style={red,line width=1.1pt,dash pattern=on 4pt off 1.6pt},
+  returns axis/.style={scale only axis,width=5.7cm,height=3.7cm,axis lines=left,axis line style={-,secondary},
+    tick style={secondary,thin},major tick length=2.5pt,tick align=outside,minor tick num=0,
+    label style={font=\small},tick label style={font=\footnotesize},
+    title style={font=\small,at={(-.12,1.03)},anchor=south west},
+    legend style={draw=none,fill=none,font=\footnotesize,at={(0,-.31)},anchor=north west,cells={anchor=west},inner sep=0pt,/tikz/every even column/.append style={column sep=5pt},legend image post style={xscale=.62,every mark/.append style={xscale=1.6129}}}}}
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\hypersetup{pdftitle={Rotation and Returns in an Aging Spring},pdfsubject={Conjugate returns of planar oscillators with weakening, turning stiffness}}
+\input{reader-annotations}
+
+\title{Rotation and Returns in an Aging Spring\\[5pt]\large The sharp 27/64 threshold and a reversal above it}
+\author{Tavis Rudd}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A mass on a weakening spring may keep returning home, or leave for good. Suppose the spring is stiff in one direction and soft in the other, and slowly turn those directions without changing either stiffness. Can the turning alone prevent every return? For planar springs that weaken as $1/t^2$ with a fixed stiffness ratio, we prove the exact limit. If the spring must weaken in every direction, there is a fastest it can turn, and turning that fast is the best strategy. Over all ratios it raises the no-return threshold from $1/4$ to $27/64$, attained at a ratio of $9:1$. The same ceiling holds for the stretched exponential, measured at its peak, as its aging exponent tends to zero. Above the threshold turning can backfire and produce more returns, while for strong, slowly aging springs it changes the count by at most a logarithmic term. At one special speed, the first return just above the threshold is timed by a clamped elastic beam. The spring turns out to be one example among several.
+\end{abstract}
+
+\section{Will it come back?}\label{sec:intro}\ReaderPlate{1}\ReaderInteractive{motion}
+Tie a mass to a spring that is slowly wearing out, and give it a push. Will it come back?
+
+Now make the spring stiff in one direction and soft in the other. As it wears out, slowly turn those two directions, without changing either stiffness. Can the turning alone keep the mass from ever returning?
+
+It can. Take stiffnesses $0.42/t^2$ and $0.42/(9t^2)$, and push the mass away from home at time $t=1$. If the directions stay fixed, a push along the stiff one brings the mass home at $t=\exp(\pi/\sqrt{0.17})\simeq2{,}040$, and then again and again. If they turn through the angle $\frac34\log t$, the mass never comes home, whichever way it was pushed (Fig.~\ref{fig:opening}). At every instant the two springs have exactly the same pair of stiffnesses.
+
+\ReaderFigure{Two plots against time on a logarithmic scale. In the first, the distance from home after one push rises and returns to zero near time 2040 with fixed axes, and keeps growing with turning axes. In the second, the smallest scaled distance over all launches touches zero again and again with fixed axes and stays above zero with turning axes.}
+\begin{figure}[ht]
+\centering
+\input{figures/motion}
+\caption{Two springs with identical stiffnesses at every instant. (a) The same push, along the direction that is stiff at $t=1$. With fixed axes the mass turns around and comes home. With turning axes it is gone. (b) The distance from home after a unit push in the best possible direction for returning, chosen separately at each time and divided by $\sqrt t$. With fixed axes it touches zero at $\log t=n\pi/\sqrt{0.17}$. With turning axes it never does.}\label{fig:opening}
+\end{figure}
+
+There is an exact limit to how much turning can help. If the stiffnesses are $g/t^2$ and $\kappa g/t^2$, fixed axes prevent returns only up to $g=1/4$. If the spring must weaken in every direction, turning can raise this to $g=27/64$, and no further (Theorem~\ref{thm:opt} and Corollary~\ref{cor:ceiling}). The best ratio is $9:1$, and the best schedule is the one in Fig.~\ref{fig:opening}. That is where the numbers above come from.
+
+\paragraph{Why turning helps.} A spring brings a mass home by pulling along its stiff direction. Keep moving that direction, and no line through home stays stiff for long. The mass feels something closer to the average of the stiff and soft springs, and the average is weaker than the stiff one. Turning infinitely fast would give exactly the average. But a spring that only weakens cannot turn infinitely fast, as we are about to see.
+
+\paragraph{How do you turn a spring?} The mass moves freely. Only the stiff and soft directions turn. Picture a mass on the end of a flat ruler, and rotate the clamp; a cross-section three times as wide as it is thick gives the $9:1$ ratio. But no motor is needed. If an aging spring loses its stiffness mainly in directions just behind the stiff one, the stiff direction moves forward by itself. The fastest turning is exactly this kind of uneven aging.
+
+\subsection{The rules}\label{sec:rules}
+We study
+\begin{equation}\label{eq:main}
+ x''+gQ(t)x=0,\qquad Q(t)=q(t)R(\theta(t))D R(\theta(t))^*,\qquad D=\diag(1,\kappa),\quad 0<\kappa<1,
+\end{equation}
+where $R(\theta)=\exp(\theta J)$ with $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ is rotation through $\theta$. The function $q$ says how the spring ages, $g$ is its overall strength, or \emph{coupling}, and $\kappa$ is the ratio of soft to stiff, so $\kappa=1/9$ at $9:1$. The ratio does not change as the spring ages.
+
+There is one rule: \emph{the spring must weaken in every direction}. In symbols, $Q'\preceq0$ almost everywhere. An orientation history that obeys the rule is called \emph{admissible}, or \emph{monotone}. The rule is stronger than asking both eigenvalues to decrease. It also guarantees that turning never pumps energy into the motion:
+\[
+ E=\tfrac12(|x'|^2+g x^*Qx),\qquad E'=\tfrac g2 x^*Q'x\le0.
+\]
+The rule sets a speed limit. For positive, locally absolutely continuous $q$ and orientation,
+\begin{equation}\label{eq:speed}
+ |\theta'(t)|\le\frac{\sqrt\kappa}{1-\kappa}\frac{-q'(t)}{q(t)}.
+\end{equation}\ReaderPlate{3}
+To see this, differentiate in the moving frame. There $Q'/q$ equals $(q'/q)D+\theta'[J,D]$, whose diagonal entries are nonpositive, since $q$ decreases, and whose determinant is $\kappa(q'/q)^2-(1-\kappa)^2(\theta')^2$. The faster the spring turns, the faster it must weaken.
+
+At the limit itself the determinant vanishes. For counterclockwise turning, in the moving frame,
+\begin{equation}\label{eq:rankone}
+ \frac{Q'}{q}=\frac{q'}{q}\,vv^*,\qquad v=\begin{pmatrix}1\\-\sqrt\kappa\end{pmatrix}.
+\end{equation}
+At each instant the spring weakens along a single direction, at angle $\arctan\sqrt\kappa$ behind its stiff axis. At $9:1$ this is about $18^\circ$. The axes turn because the spring ages unevenly, and turning any faster would require adding stiffness in some direction.
+
+\paragraph{What counts as a return?}\label{part:return}\ReaderPlate{2} At each time, look at where all the unit pushes from home have taken the mass. These points form an ellipse. When the ellipse collapses to a segment or a point, some push, or \emph{launch}, has brought the mass home. We call this a \emph{conjugate return}. Different returns may belong to different pushes. If no nonzero solution vanishes at two distinct times, the equation is called \emph{disconjugate}.
+
+\smallskip\noindent\textit{Reading route.} Sections~\ref{sec:control}--\ref{sec:quartic} tell the story, and Section~\ref{sec:broader} steps back from the spring. The longer proofs are in the appendices. Previous work and limits of scope are discussed at the end.\par
+
+\section{How far can turning help?}\label{sec:control}
+We begin with $q(t)=t^{-2}$, the law on the first page. It sits on the borderline between springs that bring the mass back forever and springs that eventually let go. It also has a hidden simplicity: on a logarithmic clock, nothing about it changes. Write $y=\log t$ and $\vartheta(y)=\theta(e^y)$. The speed limit becomes a constant,
+\begin{equation}\label{eq:B}
+ |\vartheta'|\le B,\qquad B=\frac{2\sqrt\kappa}{1-\kappa}.
+\end{equation}
+Turning at constant speed $\beta$ on this clock gives a spring that looks the same at every scale. If $K(t)=gt^{-2}R(\beta\log t)DR(\beta\log t)^*$, then $K(bt)=b^{-2}R(\beta\log b)K(t)R(\beta\log b)^*$ for $b>0$, and
+\begin{equation}\label{eq:dilation}
+ x(t)\longmapsto b^{-1/2}R(-\beta\log b)x(bt)
+\end{equation}
+maps solutions on their common domains to solutions. There is a mirror symmetry too: if $x(t)$ solves $x''+K(t)x=0$, then $t\,x(1/t)$ solves the same equation with $\beta$ replaced by $-\beta$. Exchanging early and late times only reverses the direction of turning.
+
+The substitution $x(t)=\sqrt t\,\psi(y)$ removes the growing scale and leaves behind a constant $1/4$. That constant is the threshold for fixed axes. Just above it the first return along the stiff axis comes at $\log T_1=\pi/\sqrt{g-1/4}$, exactly.
+
+\subsection{Counting returns with energy}\label{sec:energy}
+For a launch at $t_0$, let $Y(t_0)=0$, $Y'(t_0)=I$. A return is $\ker Y(t)\ne0$, with multiplicity $\dim\ker Y(t)$. Write $N(T)$ for the count strictly before $T$. The classical matrix oscillation theorem (Schulz-Baldes and Urban \cite[Theorems 4.1 and 7.2]{schulz}, using a left limit at $T$) identifies it with a variational index:
+\begin{equation}\label{eq:index}\ReaderCites{schulz}
+ N(T)=\ind\int_{t_0}^T(|f'|^2-gf^*Qf)\dd t,\qquad f\in H_0^1(t_0,T;\R^2).
+\end{equation}
+Here the negative index is the maximal dimension of a subspace on which the form is strictly negative. Complex tests give the same index by complexification. At constant rotation $\vartheta=\beta y$, the substitution and the moving frame $w=R^*\psi$ turn the form into
+\begin{equation}\label{eq:rotform}
+ \int\left(|w'+\beta Jw|^2+\tfrac14|w|^2-gw^*Dw\right)\dd y.
+\end{equation}
+Rotation now appears as a coupling between the two components. The Fourier modes $w\propto e^{i\xi y}$ see two energy bands,
+\begin{equation}\label{eq:band}
+ E_\pm(\xi;g,\beta)=\xi^2+\beta^2+\tfrac14-a_0g\ \pm\sqrt{b_0^2g^2+4\beta^2\xi^2},
+ \qquad a_0=\tfrac{1+\kappa}{2},\quad b_0=\tfrac{1-\kappa}{2}.
+\end{equation}
+While both bands stay nonnegative, there are no returns. Once the lower band dips below zero, negative-energy tests fit into arbitrarily many disjoint log-time intervals, and the returns never stop.
+
+Minimizing the lower band in $\xi^2$ gives the threshold $G(\beta)$, and a critical speed $\beta_c$ to which we return in Section~\ref{sec:quartic}:
+\begin{equation}\label{eq:gc}
+ \begin{split}
+ \beta_c^2&=\frac{1-\kappa}{4(3+\kappa)},\\
+ G(\beta)&=\begin{cases}
+ 1/4+\beta^2,& |\beta|\le\beta_c,\\[2pt]
+ \big[2(a_0+\sqrt{a_0^2+b_0^2/(4\beta^2)})\big]^{-1},&|\beta|>\beta_c.
+ \end{cases}
+ \end{split}
+\end{equation}\ReaderPlate{4}
+The threshold increases with $|\beta|$. At $\kappa=1/9$ the speed limit is $B=3/4$ and the threshold there is $27/64$, just above the $0.42$ of the first page. So that spring never lets the mass come home.
+
+\subsection{Nothing beats turning flat out}\label{sec:flatout}
+Could a cleverer schedule do better? Perhaps turn in bursts, or rock back and forth? It cannot.
+\begin{theorem}[Maximum-speed rotation is optimal]\label{thm:opt}
+Among all locally absolutely continuous histories satisfying \eqref{eq:B}, the greatest coupling permitting disconjugacy on $[1,\infty)$ is $G(B)$. Uniform rotation at speed $B$ attains it. Above $G(B)$, every admissible history has infinitely many conjugate returns from $1$.
+\uses{eq:speed,eq:B,eq:gc}
+\end{theorem}\uses{eq:index,eq:rotform,eq:band}\ReaderPlate{5}
+The idea is to ride along with the turning axes. Seen from there, the cost of any history of turning is at most the cost of turning flat out.
+\begin{proof}
+The constant-speed symbol is nonnegative at $g=G(B)$, proving attainment: nonnegativity on compact Dirichlet tests excludes a return on any interval, by \eqref{eq:index} applied to a slightly longer interval. For the converse, follow the instantaneous axes with a trial function
+\begin{equation}\label{eq:trial}
+ \psi(y)=\chi(y)R(\vartheta(y))e^{ik\vartheta(y)}v,
+\end{equation}
+where $\chi$ is a real cutoff and $v$ a constant complex vector. The calculation that makes the entire optimization possible is
+\begin{align*}
+ |\psi'|^2&=|\chi'|^2|v|^2+\chi^2|\vartheta'|^2|(J+ikI)v|^2\\
+ &\le |\chi'|^2|v|^2+\chi^2 B^2|(J+ikI)v|^2,\\
+ \psi^*RDR^*\psi&=\chi^2v^*Dv.
+\end{align*}
+The cross term vanishes because $J+ikI$ is skew-Hermitian. Thus the cost of this test never exceeds its cost at uniform speed $B$, whatever the sign or history of the turning. If $g>G(B)$, choose $k=\xi/B$ and $v$ from a negative Fourier mode of \eqref{eq:band}. The energy is then at most $|v|^2\int(|\chi'|^2+E_-(\xi;g,B)\chi^2)\dd y$, with $E_-(\xi;g,B)<0$. Let $\chi=1$ on an interval of length $\ell$ and fall to zero in the same way at its ends for every $\ell$. The first term stays bounded, while the second falls linearly in $\ell$. So a sufficiently long cutoff has negative energy, and disjoint translates give arbitrarily large negative index. Equation~\eqref{eq:index} gives infinitely many returns.
+\end{proof}
+It remains to choose the stiffness ratio itself.
+
+\begin{corollary}[The sharp planar ceiling]\label{cor:ceiling}
+Put $s=\sqrt\kappa$ and $B=2s/(1-s^2)$. The optimal inverse-square threshold at this fixed ratio is
+\begin{equation}\label{eq:closed}
+ G(B)=\begin{cases}
+ \dfrac14+\dfrac{4s^2}{(1-s^2)^2},& B<\beta_c,\\[10pt]
+ \dfrac{4s}{(1+s)^4},& B\ge\beta_c.
+ \end{cases}
+\end{equation}
+Over all fixed ratios and all admissible planar histories,
+\begin{equation}\label{eq:ceiling}
+ \boxed{\max_{0<\kappa<1}G(B)=\frac{27}{64},\qquad \kappa=\frac19.}
+\end{equation}
+At this ratio, the maximum-speed schedule $\theta(t)=\tfrac34\log t$ attains the ceiling. Above it, every admissible history at every fixed ratio has infinitely many conjugate returns.
+\uses{eq:B,eq:gc}
+\end{corollary}\uses{thm:opt}\ReaderPlate{6}\ReaderInteractive{threshold}
+\begin{proof}
+In the split-minimum branch of \eqref{eq:gc}, substituting $B=2s/(1-s^2)$ gives
+\[
+ \sqrt{a_0^2+b_0^2/(4B^2)}=\frac{1+6s^2+s^4}{8s},
+\]
+so $G(B)=4s/(1+s)^4$. Its derivative is $4(1-3s)/(1+s)^5$, and $s=1/3$ lies in this branch. The other branch has $G(B)\le1/4+\beta_c^2<1/3$, hence cannot exceed this maximum. Apply Theorem~\ref{thm:opt}.
+\end{proof}
+
+\ReaderFigure{Two curves. The threshold rises with the turning speed from 1/4 at speed zero, through the critical speed, to 27/64 at the speed limit 3/4, below a dotted line at 0.45. The best threshold against the square root of the stiffness ratio has one maximum, 27/64 at 1/3.}
+\begin{figure}[ht]
+\centering
+\input{figures/ceiling}
+\caption{How much turning can help. (a) At $9:1$, faster turning raises the threshold, up to $27/64$ at the speed limit $B=3/4$. Without a speed limit it would approach $0.45$. The critical speed is the subject of Section~\ref{sec:quartic}. (b) The best threshold for each ratio, with a maximum at $s=\sqrt\kappa=1/3$. Fixed axes have threshold $1/4$ for every ratio.}\label{fig:ceiling}
+\end{figure}
+
+\paragraph{Why $9:1$?} Two effects compete. A nearly isotropic spring has little to gain from turning, because its directions are nearly alike. A very lopsided spring has much to gain, but its speed limit is close to zero. The best compromise is $9:1$.
+
+We can also see how much the speed limit costs. Without it, turning ever faster approaches the threshold of the average spring,
+\[
+ G(\infty)=\frac{1}{2(1+\kappa)},
+\]
+which belongs to the stiffness $\tfrac12(1+\kappa)I$. No orientation history at all can do better: summing the log-time quadratic forms of the two tests $\chi e_1$ and $\chi e_2$ gives $\int(2|\chi'|^2+[1/2-g(1+\kappa)]\chi^2)\dd y$, which is negative for a sufficiently long cutoff if $g>G(\infty)$. At $9:1$ this absolute limit is $0.45$. A spring that only weakens reaches
+\[
+ \frac{27/64-1/4}{0.45-1/4}=\frac{55}{64}\simeq86\%
+\]
+of the possible gain.
+
+\section{The same ceiling for a classic aging law}\label{sec:smallp}
+The inverse-square law may look special. The law that started this story is the stretched exponential $q_p(t)=e^{-\varepsilon t^p}$ \cite{kt}. What does the ceiling say about that?
+
+On the logarithmic clock the spring's effective strength is $gt^2q_p(t)$. It rises, peaks, and falls. Measure the spring by its peak,
+\[
+ r=gm_*,\qquad m_*=\max_{t>0}t^2q_p(t)=\left(\frac{2}{e\varepsilon p}\right)^{2/p},
+\]
+and let $p\downarrow0$. The peak spreads into a broad plateau, and on that plateau the spring is almost exactly inverse-square. To make this precise, let $y_p$ be the logarithm of the peak time, and let $F_p$ be the strength relative to its peak:
+\begin{equation}\label{eq:envelope}
+ \begin{gathered}
+ y_p=\frac1p\log\frac{2}{\varepsilon p},\\
+ F_p(z)=\frac{e^{2(y_p+z)-\varepsilon e^{p(y_p+z)}}}{m_*}
+ =\exp\!\left[-\frac2p(e^{pz}-1-pz)\right].
+ \end{gathered}
+\end{equation}
+Near its top $F_p$ is close to one, and on the scale $p^{-1/2}$ it is approximately Gaussian.
+
+Let $r_j(p,\vartheta)$ be the generalized eigenvalues of the free form $\int(|\psi'|^2+|\psi|^2/4)\dd y$ relative to the weight $F_p(y-y_p)RDR^*$. They are the coupling thresholds, with multiplicity, at which new returns become possible. The half-line index lemma (Lemma~\ref{lem:halfline}, Appendix~\ref{app:control}) gives the exact count $N(\infty)=\#\{j:r_j<r\}$ for a launch at $t=0$. The strict inequality matters at a threshold.
+\begin{theorem}[Sharp stretched-exponential optimum]\label{thm:stretched}
+For all monotone planar histories with prescribed eigenvalues $q_p,\kappa q_p$, continuous at zero and locally absolutely continuous in log time,
+\begin{equation}\label{eq:optlim}
+ \boxed{\lim_{p\downarrow0}\sup_\vartheta r_1(p,\vartheta)=G(B).}
+\end{equation}
+The infimum of $r_1$ over the same histories is attained by fixed axes for each $p$, and its limit is $1/4$. In addition, even allowing the fixed ratio itself to be chosen anew for each $p$,
+\begin{equation}\label{eq:uniform-ceiling}
+ \lim_{p\downarrow0}\sup_{0<\kappa<1,\ \vartheta\text{ admissible}}r_1(p,\vartheta)=\frac{27}{64}.
+\end{equation}
+\uses{eq:envelope,eq:gc}
+\end{theorem}\uses{thm:opt,eq:trial,cor:ceiling,lem:halfline}
+The proof is in Appendix~\ref{app:control}. For the upper bound, it transfers the ride-along test to a long window on the plateau. For the lower bound, it turns at a speed slightly below $B$ and freezes the axes early, where the spring is too weak to matter. It also shows that for every $1/4<r<G(B)$ a suitable admissible rotation has no returns for small $p$, while fixed axes give $N(\infty)\ge c(r)p^{-1/2}-1$ for some $c(r)>0$.
+
+So the contrast can be made as large as we like. Take $\kappa=1/9$, $r=0.30$ and $0<p\le1/6400$, and turn at speed $1/4$ after an early freeze (Appendix~\ref{app:example}). Then
+\begin{equation}\label{eq:contrast}
+ \boxed{N_{\rm fixed}\ge\frac1{40\sqrt p}-1,\qquad N_{\rm turning}=0.}
+\end{equation}
+At $p=10^{-8}$ that is at least 249 returns against none; the numerical fixed-axis count is 472 (Fig.~\ref{fig:regimes}(b)). The price is an absurd timescale. For $\varepsilon=1$, the peak time $t_*=(2/p)^{1/p}$ has about 830 million decimal digits. For moderate $p$ the contrast disappears: at $p=1/100$ the fixed-axis spring has no returns either, according to the numerical count.
+
+\ReaderFigure{Two plots of return counts. For strong springs the counts for fixed and turning axes lie close to one rising straight line. Near the first threshold the count for turning axes is zero throughout, while the count for fixed axes climbs to several hundred as the aging exponent falls, above a dashed lower bound.}
+\begin{figure}[ht]
+\centering
+\input{figures/regimes}
+\caption{Strong springs and weak ones, both at $9:1$. (a) Strong springs, discussed in Section~\ref{sec:bulk}. With $p=1$ fixed, counts in a finite window follow the integrated-frequency prediction. The strength $\Lambda$ is defined there, and the omitted tail adds at most two returns. (b) Springs near the first threshold, with $r=0.30$ fixed. The turning spring has exactly zero returns, while the fixed-axis count grows as $p$ decreases. The dashed lower bound is shown only where it is guaranteed to be positive. The inset shows the first return appearing between $p=0.0096$ and $p=0.0095$. The computation is described in Appendix~\ref{app:example}.}\label{fig:regimes}
+\end{figure}
+
+\section{Turning can backfire}\label{sec:onecount}
+So turning is good at preventing returns. Now make the spring stronger, so that some returns must happen. Turning can bring the mass back \emph{more} often.
+
+The inverse-square spring already shows this. Let
+\begin{equation}\label{eq:nu}
+ \nu_\beta(g)=\frac1{2\pi}\sum_{\pm}\bigl|\{\xi\in\mathbb R:E_\pm(\xi;g,\beta)<0\}\bigr|
+\end{equation}
+be the number of returns per unit of logarithmic time when the axes turn at constant speed $\beta$. For a launch at $t=1$ this means $N(e^L)=L\nu_\beta(g)+O(1)$, by the count in one window in Appendix~\ref{app:local}. It is zero exactly for $g\le G(\beta)$.
+
+\begin{proposition}[Reversal at the optimal ratio]\label{prop:reversal}
+Let $\kappa=1/9$ and $\beta=B=3/4$, and put
+\[
+ g_\times=\frac{1233-\sqrt{1180089}}{280}\simeq0.5239 .
+\]
+Then $\nu_B(g)<\nu_0(g)$ for $1/4<g<g_\times$, and $\nu_B(g)>\nu_0(g)$ for $g_\times<g\le9/4$.
+\uses{eq:nu}
+\end{proposition}\uses{eq:band}\ReaderPlate{7}\ReaderInteractive{reversal}
+
+\begin{proof}
+On $1/4<g\le9/4$ the weak fixed axis is not oscillatory, so $\pi\nu_0(g)=\sqrt{g-1/4}$. With
+$X=\xi^2$, the product $E_+E_-$ is
+\[
+ P(X)=X^2-\Bigl(\frac58+\frac{10g}9\Bigr)X+c_g,\qquad
+ c_g=\frac{g^2}9-\frac{65g}{72}+\frac{169}{256}=\frac19\Bigl(g-\frac{13}{16}\Bigr)\Bigl(g-\frac{117}{16}\Bigr).
+\]
+For $g\le27/64$ we have $\nu_B=0$. For $27/64<g<13/16$, $P$ has two positive roots $X_1<X_2$, and
+only $E_-$ is negative, exactly between them. So $\pi\nu_B=\sqrt{X_2}-\sqrt{X_1}$, whose square is
+$\frac58+\frac{10g}9-2\sqrt{c_g}$. This exceeds $g-\frac14$ exactly when
+$\frac78+\frac g9>2\sqrt{c_g}$, that is, when $280g^2-2466g+1215<0$. On this range that means
+$g>g_\times$. For $13/16\le g\le9/4$ we have $c_g\le0$, and $\pi\nu_B=\sqrt{X_2}$ with $X_2$ the
+larger root. Here $P(g-\frac14)=\frac{225}{256}-\frac{7g}4<0$, so $X_2>g-\frac14$.
+\end{proof}
+
+At $g=1$, for example, turning raises the number of returns per unit of logarithmic time by about $55\%$. The culprit is the soft direction. With fixed axes it is too weak to bring anything home until $g=1/(4\kappa)=9/4$. Turning shares the stiffness out. Near the threshold, sharing dilutes the one pull that matters. For a stronger spring, it gives the idle direction enough stiffness to join in.
+
+\subsection{One formula for the count}\label{sec:formula}
+The stretched exponential does the same. When $p$ is small its strength $rF_p(y-y_p)$ changes slowly, so the returns can be counted locally and added up.
+
+\begin{theorem}[Local count]\label{thm:local}
+Fix $0<\kappa<1$, $r>0$ and $\beta\in\mathbb R$, and put
+\begin{equation}\label{eq:I}
+ \mathcal I_\beta(r)=\int_{-\infty}^{\infty}\nu_\beta\bigl(re^{-x^2}\bigr)\dd x .
+\end{equation}
+Let $\vartheta_p$ be locally absolutely continuous orientation histories for the stretched exponential, and let
+$A_p=\{y:rF_p(y-y_p)>1/4\}$.
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item If $\vartheta_p'=\beta$ on $A_p$, then $N(\infty)=p^{-1/2}\mathcal I_\beta(r)+O(p^{-1/4})$ as $p\downarrow0$.
+\item If only $\sup_{A_p}|\vartheta_p'-\beta|\to0$, then $N(\infty)=p^{-1/2}\bigl(\mathcal I_\beta(r)+o(1)\bigr)$.
+\end{enumerate}
+The orientation outside $A_p$ is irrelevant. In particular, (ii) with $\beta=B$ applies to the
+admissible maximum-speed schedule
+\begin{equation}\label{eq:maxschedule}
+ \vartheta_p'(y)=B\min\{1,e^{p(y-y_p)}\}.
+\end{equation}
+\uses{eq:nu,eq:envelope,eq:speed}
+\end{theorem}\uses{lem:halfline,eq:rotform,eq:band}
+
+The schedule \eqref{eq:maxschedule} obeys \eqref{eq:speed}, which here reads $|\vartheta'(y)|\le Be^{p(y-y_p)}$. The set $A_p$ has length $O(p^{-1/2})$ and contains $y_p$ when $r>1/4$, so $\vartheta_p'=B+O(p^{1/2})$ there. The proof, in Appendix~\ref{app:local}, cuts $A_p$ into windows on which the strength is nearly constant.
+
+\ReaderFigure{Scaled return counts against coupling. The curves for fixed and turning axes cross twice, and markers for direct counts lie on them. The difference is negative below about 0.72, positive up to about 6.6, and slightly negative beyond.}
+\begin{figure}[ht]
+\centering
+\input{figures/reversal}
+\caption{Fixed axes against turning flat out \eqref{eq:maxschedule}, at $9:1$. (a) Curves: $\mathcal I_0(r)$ and $\mathcal I_{3/4}(r)$. Markers: direct counts at $p=10^{-5}$, multiplied by $\sqrt p$. (b) The difference. Turning gives fewer returns below $r\approx0.72$, more between there and $r\approx6.6$, and slightly fewer beyond.}\label{fig:reversal}
+\end{figure}
+
+Figure~\ref{fig:reversal} compares the formula with direct counts. Numerical quadrature gives $\mathcal I_B<\mathcal I_0$ for $1/4<r<0.723$ and $\mathcal I_B>\mathcal I_0$ for $0.724<r<6.62$. The increase is largest near $r=1.43$, at about $33\%$. By Theorem~\ref{thm:local}, the difference in total counts then grows like $p^{-1/2}$. At $r=2$ and $p=10^{-5}$ the direct counts are $259$ for fixed axes and $341$ for turning axes. The formula gives $259.5$ and $341.5$. The reversal is proved for the inverse-square density (Proposition~\ref{prop:reversal}); for the stretched exponential, the sign of the difference comes from numerical quadrature in the formula of Theorem~\ref{thm:local}.
+
+So turning flat out is the best way to prevent the first return. Once returns are unavoidable, it may be the wrong thing to do.
+
+\section{Strong springs forget their axes}\label{sec:bulk}
+In Fig.~\ref{fig:reversal} the two curves merge as the spring grows stronger. The same thing happens in ordinary slow aging, where $p$ stays fixed and $\varepsilon$ decreases. Let $\Lambda=\sqrt g\,\varepsilon^{-1/p}$, which grows in this limit.
+
+A simple oscillator comes home about once per half-cycle. Here there are two directions, with instantaneous frequencies $\sqrt{gq}$ and $\sqrt{g\kappa q}$. Add up their half-cycles:
+\begin{equation}\label{eq:optical}
+ \frac{1}{\pi}\int_0^\infty \tr\sqrt{gQ(t)}\dd t
+ =\frac{(1+\sqrt\kappa)2^{1/p}\Gamma(1+1/p)}{\pi}\Lambda.
+\end{equation}
+This \emph{integrated-frequency prediction} ignores the turning completely. Yet it gives the right leading count for every permitted history of turning.
+\begin{theorem}[Uniform slow-aging count]\label{thm:bulk}
+Fix $p>0$ and $0<\kappa<1$. For $q=e^{-\varepsilon t^p}$ and a launch at zero, every locally absolutely continuous orientation satisfying \eqref{eq:speed} has total conjugate-return count
+\begin{equation}\label{eq:bulk}
+ \boxed{N(\infty)=\frac{(1+\sqrt\kappa)2^{1/p}\Gamma(1+1/p)}{\pi}\Lambda+O_{p,\kappa}(1+\log\Lambda)}
+\end{equation}
+as $\Lambda\to\infty$. The error is uniform, even if the orientation is chosen anew for each $\Lambda$.
+\uses{eq:speed,eq:optical}
+\end{theorem}\uses{lem:phase,lem:halfline}
+The proof (Appendix~\ref{app:phase}) follows a matrix version of the oscillator's phase, and shows that the error is controlled by the logarithm of the stiffness lost.
+
+The logarithm is real. In exponential aging ($p=1$), a tiny rocking of the axes, in resonance with the motion, gives a family of admissible histories with
+\begin{equation}\label{eq:sharp-main}
+ N(\infty)=\frac{2(1+\sqrt\kappa)}{\pi}\Lambda+c_*\log\Lambda+O(1),\qquad c_*\ne0.
+\end{equation}
+So the error in Theorem~\ref{thm:bulk} cannot in general be replaced by $o(\log\Lambda)$ (Proposition~\ref{prop:sharp}). But the effect is minute. The construction has $|c_*|<1/(2\pi)$, so the logarithmic term alone needs a more than $e^{2\pi}\simeq535$-fold increase in $\Lambda$ to change by one, and the bounded remainder may mask even that.
+
+\paragraph{The two regimes meet.}
+For large $r$ the energy bands separate into the two ordinary frequencies. In fact
+\begin{equation}\label{eq:larger}
+ \mathcal I_\beta(r)=(1+\sqrt\kappa)\sqrt{\frac{2r}{\pi}}+O\bigl((\log r)^{-1/2}\bigr),
+ \qquad r\to\infty .
+\end{equation}
+To see this, note that $E_-=\xi^2-g+O(1)$ and $E_+=\xi^2-\kappa g+O(1)$ where $\xi^2=O(g)$. This gives
+$\nu_\beta(g)=\pi^{-1}(1+\sqrt\kappa)\sqrt g+O(g^{-1/2})$ for $g\ge1$, and the difference is
+$O(\sqrt g)$ for $g\le1$. Put $g=re^{-x^2}$ and integrate; both error terms contribute
+$O((\log r)^{-1/2})$. On the other side, $\Lambda=\sqrt r\,(ep/2)^{1/p}$, and Stirling's formula turns
+the integrated-frequency prediction \eqref{eq:optical} into
+\[
+ \frac{(1+\sqrt\kappa)2^{1/p}\Gamma(1+1/p)}{\pi}\Lambda
+ =p^{-1/2}(1+\sqrt\kappa)\sqrt{\frac{2r}{\pi}}\,\bigl(1+O(p)\bigr).
+\]
+The leading terms agree. Thus $\mathcal I_\beta$ runs from the first threshold, where the axes decide
+everything, to the slow-aging law, where they drop out at leading order.
+The two limits are taken one after the other here; whether they can be joined uniformly is open.
+
+\section{At one special speed, a beam}\label{sec:quartic}
+Between standing still and turning flat out there is one speed where something odd happens. Just above the threshold, the time of the first return is governed by the equation of an elastic beam, clamped at both ends.
+
+The speed is $\beta_c$ from \eqref{eq:gc}. We call it the critical speed. It is where the lowest point of the lower band splits into two, and it is admissible precisely when
+\[
+ \beta_c\le B\quad\Longleftrightarrow\quad (1-\kappa)^3\le16\kappa(3+\kappa).
+\]
+At $9:1$ it lies well below the speed limit (Fig.~\ref{fig:ceiling}(a)), so this is a separate story from the optimum. Write $g_c=G(\beta_c)$.
+
+To see the beam, put $w=(u,v)$ in \eqref{eq:rotform}. At $\beta=\beta_c$ and $g=g_c$ the energy of a test that vanishes at both ends becomes \emph{exactly}
+\begin{equation}\label{eq:square}
+ \boxed{\int\left(|u'-2\beta_c v|^2+|v'|^2\right)\dd y.}
+\end{equation}
+To keep this small, the second component must follow the slope of the first: $v\simeq u'/(2\beta_c)$. What remains is the square of a \emph{second} derivative. That is the bending energy of a beam. In terms of the bands, the usual quadratic minimum has gone flat:
+\begin{equation}\label{eq:quartic}
+ E_-(\xi;g_c,\beta_c)=\frac{\xi^4}{4\beta_c^2}+O(\xi^6).
+\end{equation}
+
+\ReaderFigure{The first mode of a clamped beam with its rescaled derivative, both zero at the two walls. Beside it, on logarithmic scales, the number of returns per unit log time against the excess coupling: two parallel steep lines for fixed axes and the optimal speed, and a flatter, higher line for the critical speed.}
+\begin{figure}[ht]
+\centering
+\input{figures/beam}
+\caption{The beam at the critical speed. (a) The first mode of a clamped beam, with its derivative rescaled for visibility. Both vanish at the ends. (b) Returns per unit log time just above each threshold, at $9:1$. Fixed axes and the optimal speed follow a square-root law. The critical speed (markers, exact values) follows a fourth-root law (dashed).}\label{fig:beam}
+\end{figure}
+
+Flat minima fill up quickly. A small excess $g-g_c$ makes an interval of Fourier modes negative whose width is of fourth-root order, where a quadratic minimum would give a square root. Counting periodic Fourier modes on $[0,L]$ and imposing Dirichlet endpoints changes the count by $O(1)$, since the form domains differ by two dimensions. Thus $N(e^L)=L\nu+O(1)$ with $\nu=\nu_{\beta_c}(g)$ from \eqref{eq:nu}. Taking $L\to\infty$ first and then $g\downarrow g_c$, we find
+\begin{equation}\label{eq:density}
+ \nu\sim\frac{[4\beta_c^2(g-g_c)]^{1/4}}{\pi}.
+\end{equation}
+At every other fixed speed, apart from the mirror image $-\beta_c$, the minima are quadratic and the onset is of square-root order (Fig.~\ref{fig:beam}(b)).
+
+\subsection{The first return}\label{sec:first}
+Both components of the motion must vanish at the two endpoints. Since the second follows the slope of the first, both the displacement and the slope must vanish there. Those are the conditions for a beam with its ends clamped in a wall.
+\begin{theorem}[First-return scaling]\label{thm:beam}
+Assume $\beta_c\le B$. Let $g_j(L)$ be the generalized Dirichlet thresholds for critical inverse-square rotation on $1<t<e^L$, counting multiplicity, and let $\mu_j$ be the eigenvalues of $f''''=\mu f$ on $(0,1)$ with $f=f'=0$ at both ends. Then for each fixed $j$, $L^4(g_j(L)-g_c)\to\mu_j/(4\beta_c^2)$. In particular, as $g\downarrow g_c$,
+\begin{equation}\label{eq:first}
+ \boxed{\log T_1(g)\sim\frac{k_1}{[4\beta_c^2(g-g_c)]^{1/4}},\qquad k_1=4.7300407\ldots,}
+\end{equation}
+where $k_1$ is the first strictly positive root of $\cosh k\cos k=1$.
+\uses{eq:gc}
+\end{theorem}\uses{eq:square,eq:index}
+For comparison, with fixed axes $\log T_1=\pi/\sqrt{g-1/4}$. Turning at the critical speed changes the exponent from $1/2$ to $1/4$, and the $\pi$ of a vibrating string becomes the $4.73$ of a clamped beam. The asymptotic is for $\log T_1$; it does not give $T_1$ itself to within a constant factor. The proof is in Appendix~\ref{app:limits}.
+
+\paragraph{Near the critical speed.} Enlarging the log-time window to length $L$ gives the scaling fields
+\[
+ z=L^4(g-g_0),\qquad \eta=L^2\Delta_\beta,
+ \quad g_0=\tfrac14+\beta^2,\quad \Delta_\beta=(1-\kappa)/4-(3+\kappa)\beta^2.
+\]
+Proposition~\ref{prop:detune} makes this limit precise. For the stretched exponential there is one more field, $pL^6$, and the beam becomes a quartic quantum oscillator (Theorem~\ref{thm:cross}).
+
+\section{It was never only a spring}\label{sec:broader}
+Now change the words. Nothing in the equation $x''+K(t)x=0$ says that $t$ is time, or that $K$ is a stiffness.
+
+Let $t$ be distance along a glass rod, and let $x$ be the sideways displacement of a ray of light from the rod's axis. In some rods the glass is optically densest at the center, so a straying ray is bent back. It crosses the axis, strays to the other side, and is bent back again, like a mass on a spring. For rays close to the axis the equation is ours, with $K$ the focusing strength. If the rod widens steadily, like a long cone, the same variation of the glass is spread over a wider core and the focusing falls as $1/t^2$, where $t$ is measured from the tip of the cone. If the core is oval, it focuses more strongly across its narrow direction, and an oval three times as long as it is wide gives the $9:1$ ratio.
+
+Now read Fig.~\ref{fig:opening} again. Shine light from a point on the axis. In the untwisted rod, some of the rays keep coming back to the axis. Twist the oval slowly along the rod, at the right rate, and none of them ever does.
+
+The same substitution works elsewhere.
+\begin{center}\small\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & $t$ & $K(t)$ & a return\\
+\midrule
+Aging spring & time & stiffness & the mass comes back\\
+Light in a glass rod & distance & focusing strength & rays refocus\\
+Quantum particle on a half-line & position & depth of a two-channel well & a negative-energy state\\
+Neighboring geodesics in space & arc length & curvature & a conjugate point\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the third row, returns after launch correspond one for one, with multiplicity, to negative eigenvalues of $-d^2/dt^2-K$ with a Dirichlet condition at the launch point. That is \eqref{eq:index}. The last row is the Jacobi equation in a parallel frame along a geodesic of a three-dimensional space. It is where the term \emph{conjugate} comes from.
+
+So the theorems were never about springs in particular. They concern two-component systems of this form in which $K$ never increases and its axes turn. In each row, $27/64$ is the largest inverse-square strength at which twisting, at a fixed ratio and with $K$ never increasing, can still prevent the event in the last column. The spring was the version that is easiest to picture.
+
+\subsection{A light cone in the space of matrices}\label{sec:cone}
+One more change of view explains the speed limit. Write a symmetric $2\times2$ matrix as
+\begin{equation}\label{eq:minkowski}
+ K=\begin{pmatrix}T+X&Y\\Y&T-X\end{pmatrix},\qquad \det K=T^2-X^2-Y^2 .
+\end{equation}
+Here $T$ is the average of the two eigenvalues, and $R=\sqrt{X^2+Y^2}$ is half their difference. Rotating the axes through $\theta$ turns the point $(X,Y)$ through $2\theta$. The determinant is the interval of a spacetime with two space dimensions, with $T$ as its time and light speed equal to one. The positive definite matrices are the interior of the future light cone of the zero matrix. The condition $K'\preceq0$ says that
+\begin{equation}\label{eq:causal}
+ \sqrt{X'^2+Y'^2}\le -T' .
+\end{equation}
+This is the rule that nothing outruns light. Weakening in every direction is motion toward the past at no more than light speed, and it can go no further than the tip of the cone.
+
+Consider the $9:1$ ratio, where $R/T=4/5$. As the matrix weakens at this fixed ratio, the point must move inward at $4/5$ of light speed. At most $3/5$ is left for circling the axis, because $(4/5)^2+(3/5)^2=1$ (Fig.~\ref{fig:cone}). That is the whole speed limit \eqref{eq:speed} in this case. For a general ratio, the two speeds are $(1-\kappa)/(1+\kappa)$ and $2\sqrt\kappa/(1+\kappa)$.
+
+The optimal schedule of Corollary~\ref{cor:ceiling} spends the whole budget at every moment. Its path is not a light ray, which would be straight. It is a \emph{lightlike curve}: always at light speed, and always bending. The loss of stiffness has rank one in \eqref{eq:rankone} for the same reason, since the singular matrices are exactly the ones on the light cone. The identification of these matrices with a three-dimensional spacetime is classical. Hardy inequalities for the wave operator on this same cone are studied in \cite[Chapter 35]{ruddA}.
+
+\ReaderFigure{A cone standing on its tip. One path runs straight down to the tip, the other spirals down around the axis. Beside it, a right triangle in a quarter circle of radius one, with sides 4/5 inward and 3/5 around and hypotenuse one.}
+\begin{figure}[ht]
+\centering
+\input{figures/lightcone}
+\caption{Matrices as points of a light cone, at the $9:1$ ratio. (a) Height is the average stiffness; distance from the central axis is half the difference between the stiff and soft eigenvalues. With fixed axes the point moves straight to the tip, slower than light. Under the fastest turning it spirals down at exactly light speed. (b) Its speed divides into $4/5$ inward and $3/5$ around the axis.}\label{fig:cone}
+\end{figure}
+
+The picture also suggests the main open question. Suppose that the ratio may vary, so that only the larger eigenvalue is prescribed.
+\begin{conjecture}\label{conj:ceiling}
+Let $Q(t)$ be a positive definite, locally absolutely continuous planar matrix for $t\ge1$, with $Q'\preceq0$ almost everywhere and larger eigenvalue $t^{-2}$. If $g>27/64$, then $x''+gQ(t)x=0$ has a conjugate return from $1$.
+\end{conjecture}
+In other words, among all paths in the cone that respect light speed, with $T+R=t^{-2}$, none does better than the uniform lightlike spiral. Theorem~\ref{thm:opt} proves this when the ratio is constant. For varying ratios we have only numerical evidence. Sixteen evolutionary searches over log-periodic paths, allowing sudden drops of the smaller eigenvalue, uneven turning and exchanges of the two axes, found no higher threshold. The best runs stayed close to the constant ratio $1/9$.
+
+\section*{Previous work, and what is new}\label{sec:previous}
+Cheng and Wu \cite{chengwu} and Krisner and Troy \cite{kt} study scalar aging, and the latter ask about systems \cite[p.~340]{kt}. Long \cite[Theorem A.1 and Proposition A.2]{longmatrix} establishes the system escape criterion and variational count used here; his Theorem B.2 gives identical-spectrum, return-free examples with different terminal velocities. For a scalar spring he counts the zeros of each solution \cite[Theorem 3.2]{longscalar}. His scalar and coupled connection formulas \cite{longscalar,longconnection} concern prescribed profiles, not the extremum over orientation histories. He also checks monotone weakening in a rotating basis \cite[proof of Theorem B.2]{longmatrix}, and by a determinant test for a steadily rotating example \cite[Section 4]{longconnection}. For a fixed ratio the same computation gives our speed limit \eqref{eq:speed}. Cohen \cite{cohen} obtains sharp scalar no-return bounds and bounded scalar count errors under log-concavity. Our Theorem~\ref{thm:bulk} concerns uniformity over matrix orientations, with logarithmic order shown sharp in Proposition~\ref{prop:sharp} by classical resonant averaging \cite{kurasovnaboko}. The critical-speed limits (Theorems~\ref{thm:beam} and \ref{thm:cross}) exploit a classical quartic band normal form \cite{gutman,lin}. For large Toeplitz matrices whose symbol has a quartic zero, Parter found in 1961 that the smallest eigenvalue is governed by the same clamped problem \cite[Section~1]{bottcherwidom}. The window counting behind Theorem~\ref{thm:local} is a standard semiclassical technique. What we propose as new there is its use for turning springs under the speed limit, and the reversal.
+
+\paragraph{Known effects of twisting.} Section~\ref{sec:broader} is a change of vocabulary, and parts of it are familiar in other fields. That rotation can suppress bound states is not new. Twisting a straight quantum waveguide of non-circular cross-section produces a Hardy inequality, an effective repulsion that can remove weakly bound states \cite{ekk}. Slowing a periodic twist locally creates bound states \cite{exner}, and eigenvalue counts are known for slowly decaying perturbations of the twist \cite{briet,raikov}. The constant-speed equation, with its solution in a rotating frame, is also the classical model of light along the axis of a cholesteric liquid crystal \cite{devries}, \cite[Section 3]{kutterwarner}, and it is gauge-equivalent to a quantum wire with spin--orbit coupling in a uniform field \cite{braunecker}. In mechanics, a rotating potential that holds a particle on a saddle goes back to Brouwer in 1918 \cite{kirillovlevi}. Our setting differs in the inverse-square scaling, in the limit on the turning speed imposed by monotone weakening, and in the optimization over histories and ratios.
+
+For scalar Euler equations with periodic coefficients, sharp oscillation constants are well studied \cite{hasil,schmidt}. The logarithmic counting of bound states for supercritical inverse-square potentials goes back to Kirsch and Simon \cite{kirschsimon,hassell}; the density $\nu_\beta$ is its two-channel rotating analogue. Scale-invariant problems with higher-order kinetic terms show related transitions \cite{brattan}.
+
+The number $1/4$ is the constant in Hardy's inequality on the half-line, and the same inverse-square criticality limits how much shrinkage can improve on the sample mean of a normal law \cite[Chapter 4]{ruddA}. The exponential dependence of the first return time on $g$ resembles the essential singularity at a BKT transition \cite{moroz}; we do not claim a shared universality class. Band minima that merge and flatten are familiar in optics and spin--orbit-coupled systems \cite{gutman,lin}. The rule that a band edge of order $2q$ gives the exponent $1/(2q)$ also governs spectral edges in the large deviations of linear diffusions \cite[Chapter 75]{ruddA}. Our scaling limits are spectral; they do not carry out the perturbative renormalization group of Chen, Goldenfeld and Oono \cite{cgo}.
+
+\paragraph{What we do not claim.} Our theorems concern planar systems with a fixed ratio, and they count conjugate returns, which is different from repeated crossings by one generic launch. The numerical illustrations use floating-point arithmetic and are not certified enclosures.
+
+\section*{Open questions}\label{sec:questions}
+Is $27/64$ still the ceiling when the stiffness ratio may change (Conjecture~\ref{conj:ceiling})?
+
+What replaces it in three dimensions, where the stiff direction can wander over a sphere and rotations no longer commute?
+
+What is the best way to turn the classic exponential spring, with $p=1$, instead of taking $p\downarrow0$?
+
+Once some returns are unavoidable, which history has the fewest?
+
+Is the count formula of Theorem~\ref{thm:local} uniform in $p$ and $r$, so that one theorem covers everything between Sections~\ref{sec:smallp} and~\ref{sec:bulk}?
+
+And if someone builds the glass rod, or finds a gentler experiment, how much of this survives friction, noise and the imperfections of a real spring? Would the mass still stay away?
+
+\appendix
+\section{Proofs: the integrated-frequency count}\label{app:phase}\ReaderPartOf{thm:bulk}
+Matrix Pr\"ufer angles and their positive crossings are classical \cite{calvert,schulz}; half-line spectral counting and monotone-potential estimates have a long history \cite{solomyak}. The finite-window phase estimate below controls the error by the logarithmic loss of stiffness.
+
+\begin{lemma}[Frequency-normalized phase estimate]\label{lem:phase}
+Let $P(t)\succ0$ be an absolutely continuous, Loewner-nonincreasing $d\times d$ stiffness on $[t_0,T]$, with condition number at most $\gamma$. For $x''+P x=0$ launched at $t_0$,
+\begin{equation}\label{eq:phasebound}
+ \left|N(T)-\frac1\pi\int_{t_0}^T\tr\sqrt{P(t)}\dd t\right|
+ \le d+\frac{\gamma^{1/8}}{4\pi}\log\frac{\det P(t_0)}{\det P(T)}.
+\end{equation}
+\end{lemma}\ReaderCites{schulz}
+\begin{proof}
+Set $S=P^{1/4}$, $\Omega=S^2$, $U=SY$, $V=S^{-1}Y'$, and $A=S'S^{-1}$. The Wronskian identity $U^*V=V^*U$ implies $Z=V+iU$ is invertible and $C=\overline Z Z^{-1}$ is unitary: $Z^*Z=V^*V+U^*U=\overline Z^*\overline Z\succ0$. Here $U,V$ are real and $*$ denotes conjugate transpose. Their exact equations are
+\[
+ U'=AU+\Omega V,\qquad V'=-\Omega U-A^*V.
+\]
+Let $\varphi=\arg\det Z$ be the continuous phase with $\varphi(t_0)=0$. Taking the imaginary trace of $Z'Z^{-1}$ gives
+\begin{equation}\label{eq:phasederiv}
+ \varphi'=\tr\Omega-\Im\tr\!\left(\frac{A+A^*}{2}C\right),\qquad
+ |\varphi'-\tr\Omega|\le\|A\|_*,
+\end{equation}
+where $\|\cdot\|_*$ is the nuclear norm.
+
+\emph{The unitary and its crossings.} To count returns, use the unitary $Z\overline Z^{-1}$. It takes $\overline Zc$ to $Zc$, and these agree exactly when $Uc=0$. So its eigenvalue $1$ corresponds to $\ker U=S\ker Y$, with the same multiplicity. For the unscaled frame $(Y,Y')$ crossings of $1$ are positive: on a vector $Y'c$ with $Yc=0$ the crossing form is $2|Y'c|^2$, and $Y'c\ne0$ if $c\ne0$. So the eigenvalues pass $1$ in the counterclockwise direction only, once for each return, counted with multiplicity.
+
+\emph{The homotopy.} The count is unchanged under the continuous homotopy $(S^\tau Y,S^{-\tau}Y')$, $0\le\tau\le1$. It keeps the Wronskian identity and the kernel of $Y$, so only the two endpoints need a reason.
+
+\emph{The launch.} Put $h=t-t_0$. The initial data and bounded stiffness give $Y(t_0+h)=hI+O(h^3)$ and $Y'(t_0+h)=I+O(h^2)$. Continuity and positive definiteness of $S$ imply the homotopy unitary is $I+2ihS(t_0)^{2\tau}+o(h)$ uniformly for $0\le\tau\le1$. Its eigenphases lie strictly between zero and $\pi$ for all sufficiently small positive $h$, so no crossing can enter or leave through the launch.
+
+\emph{The terminal endpoint.} At a nonconjugate terminal endpoint none meets $1$ either, since $S^\tau Y(T)$ is invertible for every $\tau$.
+
+\emph{Comparison of phases.} The determinant of the unitary has the continuous argument $2\varphi_\tau$, where $\varphi_\tau$ is the phase of the frame at $\tau$, with $\varphi_\tau(t_0)=0$ and $\varphi_1=\varphi$. Equivalently the continuous determinant argument $2\varphi_\tau(T)$ minus the sum of the terminal principal eigenphases in $(0,2\pi)$, divided by $2\pi$, is an integer constant in $\tau$: it is an integer because both have the same exponential, and it is continuous because no eigenvalue at $T$ meets $1$. At $\tau=0$ this integer is $N(T)$, because each eigenphase starts just above zero and passes a multiple of $2\pi$ only upwards, once for each return. At $\tau=1$ the sum of the $d$ principal eigenphases lies between $0$ and $2\pi d$. Hence $|N(T)-\varphi(T)/\pi|\le d$ for nonconjugate $T$, and by a left limit also at a conjugate endpoint. This argument only needs continuity of $S$ for the counting step.
+
+The fourth root is operator monotone on the positive cone, so $S'\preceq0$ almost everywhere. Put $M=-S^{-1/2}S'S^{-1/2}\succeq0$. Then $A=-S^{1/2}MS^{-1/2}$ and
+\[
+ \|A\|_*\le \sqrt{\operatorname{cond} S}\,\tr M\le \gamma^{1/8}\tr M,
+ \qquad \tr M=-(\log\det S)'.
+\]
+Integrating \eqref{eq:phasederiv} and using $\det S=(\det P)^{1/4}$ proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bulk}]
+In scaled time $u$, take $P=\Lambda^2 e^{-u^p}R D R^*$ and truncate at $U_\Lambda=(4\log\Lambda)^{1/p}$, for $\Lambda>1$. The condition number is $1/\kappa$, and the logarithm of the determinant ratio is exactly $2U_\Lambda^p$. Thus Lemma~\ref{lem:phase} bounds the phase error on this interval independently of the orientation.
+
+It remains to control the tail, not to assume an adiabatic approximation there. The simple Dirichlet estimate $|f(u)|^2\le (u-U_\Lambda)\int_{U_\Lambda}^\infty|f'|^2$ gives a nonnegative tail form when
+\[
+ \Lambda^2\int_{U_\Lambda}^\infty (u-U_\Lambda)e^{-u^p}\dd u<1.
+\]
+The left side is bounded by $\Lambda^2\Gamma(2/p,U_\Lambda^p)/p=o(1)$. Imposing a Dirichlet cut at $U_\Lambda$ costs at most two dimensions in the form domain. Hence $0\le N(\infty)-N(U_\Lambda)\le2$. The omitted frequency integral is also $o(1)$ by the incomplete gamma estimate. Substitution proves \eqref{eq:bulk}.
+\end{proof}
+
+\subsection{Sharpness: resonant rocking of the axes}\label{app:sharp}\ReaderPartOf{thm:bulk}
+\begin{proposition}[The logarithmic order is attained]\label{prop:sharp}
+Fix $0<\kappa<1$ and take $p=1$. There are admissible orientation histories, depending on $\Lambda$, for which
+\[
+ N(\infty)=\frac{2(1+\sqrt\kappa)}{\pi}\Lambda+\frac{2c}{\pi}\log\Lambda+O(1)
+\]
+with a nonzero constant $c$. Either sign of $c$ is possible. In particular the uniform remainder in Theorem~\ref{thm:bulk} is sharp in order for $p=1$.
+\uses{thm:bulk}
+\end{proposition}\uses{eq:speed,lem:phase}\ReaderCites{kurasovnaboko}
+\begin{proof}
+Put $s=\sqrt\kappa$, $B=2s/(1-s^2)$, and use the remaining optical coordinate $\zeta=2\Lambda e^{-u/2}$, where $u=\varepsilon t$. Choose a constant $A>0$ with $A(1+s)<B$, and define
+\begin{equation}\label{eq:rocking}
+ \theta_\Lambda(u)=\frac{A}{\zeta}\cos\big((1+s)\zeta+2c\log\zeta\big),\qquad
+ b=\frac{(1-s^2)A}{4\sqrt{s}},\quad 0<|c|<b .
+\end{equation}
+Use this expression only for $\zeta\ge Z_0$, with $Z_0$ a sufficiently large fixed constant, and freeze the angle below $Z_0$. Its derivative in $\zeta$ has magnitude at most $A(1+s)/\zeta+A(1+2|c|)/\zeta^2\le B/\zeta$, which is exactly \eqref{eq:speed} in this coordinate. Thus the construction respects monotone weakening. It also has the required instantaneous stiffness eigenvalues. Since $A(1+s)<B$ we have $b<\sqrt{s}/[2(1+s)]$. Hence $|c_*|=2|c|/\pi<\sqrt{s}/[\pi(1+s)]\le1/(2\pi)$, as claimed after \eqref{eq:sharp-main}.
+
+Cutting the form at $Z_0$ costs at most two dimensions. The remaining tail in $u$ has stiffness bounded by $(Z_0^2/4)e^{-(u-u_0)}I$, with $u_0=2\log(2\Lambda/Z_0)$, and therefore has a finite negative index bounded independently of $\Lambda$ (for example, split once more where its first-moment bound is less than one). On the interval $Z_0<\zeta<2\Lambda$, substitution $x=\zeta^{-1/2}w$ takes the Dirichlet form, up to a positive factor, to the form of
+\[
+ w_{\zeta\zeta}+\left(R(\theta)DR(\theta)^*+\frac{I}{4\zeta^2}\right)w=0.
+\]
+The order of the interval's endpoints does not affect its Dirichlet index. It suffices to count returns from $Z_0$ to $Z=2\Lambda$ in this equation, with an $O(1)$ error.
+
+\emph{Step 1: averaging.} Here is the resonant phase calculation. Put $K=\diag(1,s)$, $U=K^{1/2}w$, $V=K^{-1/2}w_\zeta$, and $Z_f=V+iU$ for a real solution frame. With
+\[
+ W=K^{-1/2}\big(RDR^*-D+I/(4\zeta^2)\big)K^{-1/2},
+\]
+the first-order equation is $Z_f'=iKZ_f+\tfrac i2 W(Z_f-\overline{Z_f})$. Pass to the interaction picture $Z_f=e^{iK\zeta}a_f$. The only entries of $W$ of order $1/\zeta$ are the off-diagonal ones, each equal to $(1-s^2)A\cos((1+s)\zeta+2c\log\zeta)/(\sqrt{s}\,\zeta)+O(\zeta^{-2})$. Thus the term coupling $a_f$ to its conjugate has the resonant part
+\[
+ -\frac{ib}{\zeta}e^{2ic\log\zeta}S\overline{a_f},\qquad S=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+All remaining terms of order $1/\zeta$ carry nonzero constant frequencies in $\zeta$: the differences and sums with $1+s$ are nonzero since $s>0$. Put $a_f=e^{ic\log\zeta}d_f$. The leading nonoscillatory real-linear generator for $d_f$ is $\mathcal Ld=-icd-ibS\bar d$. The other terms are finite sums of real-linear coefficients of the form $e^{i\omega\zeta}\zeta^{i\nu}/\zeta$, with $\omega\ne0$, plus $O(\zeta^{-2})$. Integration by parts shows that the primitive from infinity of the oscillatory coefficient is $T(\zeta)=O(\zeta^{-1})$. The change $d_f=(I+T)e_f$ (choose the primitive with derivative equal to that coefficient) removes it, leaving
+\[
+ e_f'=\left(\frac{\mathcal L}{\zeta}+O(\zeta^{-2})\right)e_f.
+\]
+This is the elementary resonant averaging mechanism of Wigner--von Neumann theory \cite{kurasovnaboko}; it is used here with an admissible orientation rather than a scalar potential.
+
+\emph{Step 2: the attracting Lagrangian plane.} In $\tau=\log\zeta$ the last equation has generator $\mathcal L+O(e^{-\tau})$. Since $\mathcal L^2=(b^2-c^2)I$ and $\mathcal L$ has zero real trace, its real expanding and contracting spaces $E_+,E_-$ have dimension two, with rates $\pm\mu$, $\mu=\sqrt{b^2-c^2}>0$. They are Lagrangian for the symplectic form $\Im(d^*\tilde d)$: $\mathcal L$ preserves it, and on either space the pairing would otherwise be multiplied by $e^{\pm2\mu\tau}$. A two-plane initially close to $E_+$ converges to it under the perturbed equation. Indeed, its graph $C:E_+\to E_-$ satisfies $\dot C=-2\mu C+O(e^{-\tau})(1+\|C\|+\|C\|^2)$; for large $\tau_0$ and small initial graph this equation preserves a small graph neighborhood and gives $C\to0$ by variation of constants.
+
+Choose a real Lagrangian initial plane for the original $Z_f$ evolution whose transformed plane is sufficiently close to $E_+$, transverse to the Dirichlet launch plane. Such a choice exists. We have $Z_f=\Phi(I+T)e_f$ with $\Phi=e^{iK\zeta}e^{ic\log\zeta}$. The two unitary phase factors in $\Phi$ preserve the Lagrangian property, so at $\zeta=Z_0$ the plane $e^{i\eta}\Phi E_+$ is Lagrangian for every real $\eta$. Its transformed plane is $(I+T)^{-1}e^{i\eta}E_+$, which is close to $E_+$ for small $\eta$, since $T=O(1/Z_0)$. The Dirichlet plane is $\R^2\subset\mathbb C^2$, where $U=0$. If $F$ is a real frame of $\Phi E_+$, then $e^{i\eta}Fv$ with $v$ real and nonzero lies in $\R^2$ only if $e^{-2i\eta}$ is an eigenvalue of the unitary $F\bar F^{-1}$. This excludes at most two values of $\eta$ modulo $\pi$, so some arbitrarily small $\eta$ makes the plane transverse to the Dirichlet plane. The choice does not depend on $\Lambda$. Denote the resulting frame by $Z_*$; it remains Lagrangian. Its continuous determinant phase satisfies
+\[
+ \arg\det Z_*=(1+s)\zeta+2c\log\zeta+O(1).
+\]
+To see the bounded remainder, take the graph frame over a fixed real basis of $E_+$, written as the columns of a complex matrix $F_+$. The change $I+T$ is only real-linear, so its determinant does not split off as a complex factor. But it acts on each column, and it takes the graph frame $F_++CF_+$ to $F_++o(1)$, because $C\to0$ and $T\to0$. After the near-identity change the frame therefore converges to that basis, whose complex determinant is nonzero by the Lagrangian property: if $F_+(\alpha+i\beta)=0$ with $\alpha,\beta$ real, then $F_+\alpha=-iF_+\beta$, and $0=\Im((F_+\beta)^*F_+\alpha)=-|F_+\beta|^2$ gives $\beta=0$ and then $\alpha=0$. So its determinant has a bounded phase, and $\det\Phi=e^{i((1+s)\zeta+2c\log\zeta)}$ supplies the other terms. Changing the real frame multiplies its determinant by a nonzero real number of constant sign, so contributes no unbounded phase. The remainder may settle slowly: the graph equation gives $C=O(\zeta^{-2\mu})$, and $2\mu<\sqrt s/(1+s)$, which is less than $0.44$ at $9:1$.
+
+\emph{Step 3: comparison with the Dirichlet frame.} For the Dirichlet frame $Z_D$, the same phase law holds up to $O(1)$. Transversality to $Z_*$ is preserved by the common invertible evolution. Their symmetric unitary matrices $\mathcal U_j=Z_j\bar Z_j^{-1}$ satisfy $\mathcal U_j\bar{\mathcal U}_j=I$, and the plane of $Z_j$ is the set of all $z$ with $z=\mathcal U_j\bar z$. The difference $\mathcal U_D-\mathcal U_*$ is invertible. For suppose that $\mathcal U_D\bar z=\mathcal U_*\bar z$, and call this vector $y$. Then $\mathcal U_j\bar y=z$ for both frames, so $z+y$ and $i(z-y)$ satisfy the relation for both and lie in both planes. By transversality they vanish, and $z=0$. The eigenvalues of $\mathcal U_D\mathcal U_*^*$ therefore avoid $1$, so the sum of their principal phases in $(0,2\pi)$ gives a continuous lift of its determinant phase with values in $(0,4\pi)$. Since $\det\mathcal U_j=e^{2i\arg\det Z_j}$, this lift differs from $2(\arg\det Z_D-\arg\det Z_*)$ by a constant, and the phase difference of the two frames stays bounded. The phase-counting part of Lemma~\ref{lem:phase}, with constant normalization $K^{1/2}$ (it does not need monotonicity for this step), now gives the Dirichlet index as $((1+s)Z+2c\log Z)/\pi+O(1)$. Set $Z=2\Lambda$ and add back the bounded tail error. This proves the claim for either sign of $c$.
+\end{proof}
+The resonant histories in \eqref{eq:rocking} are designed as functions of $\Lambda$ in the physical clock. This is a sharpness statement about the \emph{uniform} estimate, not a claim of a logarithmic correction for a fixed-axis spring or for every smoothly chosen turning law. The coefficient of $\log\zeta$ shows in the interaction-picture phase; in an integer return count so small a correction is lost by rounding.
+
+\section{Proofs: orientation control}\label{app:control}\ReaderPartOf{thm:stretched}
+\begin{lemma}[Half-line coupling index]\label{lem:halfline}
+For $q=e^{-\varepsilon t^p}$ and any stiffness $qRDR^*$ as above with an orientation that is continuous for $t>0$, define $H_0=-\partial_y^2+1/4$ on $\R$ and $W=F_p(y-y_p)RDR^*$. Let $r_j$ be the reciprocals of the positive eigenvalues of $H_0^{-1/2}WH_0^{-1/2}$, counted with multiplicity. Then
+\[
+ N(\infty)=\operatorname{ind}_{-}(H_0-rW)=\#\{j:r_j<r\}.
+\]
+\uses{eq:envelope}
+\end{lemma}\uses{eq:index}\ReaderCites{longmatrix}
+\begin{proof}
+On $C_c^\infty(0,\infty)$ the substitution $f(t)=\sqrt t\,\psi(\log t)$ is a bijection to $C_c^\infty(\R)$; integration of the cross term gives $\int|f'|^2\dd t=\int(|\psi'|^2+|\psi|^2/4)\dd y$. Completion identifies the energy space with $H^1(\R)$. The weight $W$ is bounded and vanishes in norm at both ends. Local Rellich compactness and truncation of the weight give compactness of $W^{1/2}H_0^{-1/2}$, hence of the stated positive operator. The last index equality follows by the invertible change of form variable $H_0^{1/2}\psi$ and the compact spectral theorem.
+For each finite $T$, extend $H_0^1(0,T)$ tests by zero and use \eqref{eq:index}; their negative index cannot exceed the whole-line index. Conversely, any finite-dimensional strictly negative subspace can be approximated in the form norm by compact tests: its unit sphere is compact and its negative margin is uniform. All tests in an approximating basis are supported in one finite physical interval, so they give the reverse inequality upon taking $T\to\infty$. Strict negativity excludes a zero eigenvalue at the threshold, without discarding any actual finite return (which is counted on a larger interval). This is the log-time version of Long's variational count \cite[Proposition A.2]{longmatrix}.
+
+The orientation need not have a limit at $t=0$; at constant speed in log time it has none. In that case freeze it for $t<\delta$. Since $q\le1$ and $|f(t)|^2\le t\int|f'|^2$ for $f(0)=0$, this changes the form in \eqref{eq:index} by at most $\tfrac12g\delta^2\int|f'|^2$, and the solutions launched at zero converge with their derivatives, uniformly on $[0,T]$. If $T$ is not a conjugate time, the form is nondegenerate and all crossings in the count are positive, so for small $\delta$ neither side of \eqref{eq:index} changes. A left limit covers the other $T$. So \eqref{eq:index}, and with it the lemma, holds for these orientations too.
+\end{proof}
+
+For \eqref{eq:gc}, at the minimum $\xi=0$ the crossing condition is $g=1/4+\beta^2$ and $2\beta^2\le b_0g$; at a nonzero minimum it is $1/4=a_0g+b_0^2g^2/(4\beta^2)$. The two formulas agree at $\beta_c$. The expression is nondecreasing in $|\beta|$ and continuous.
+
+\begin{proof}[Proof of Theorem~\ref{thm:stretched}]
+In log time the speed bound is now $|\vartheta'(y)|\le B e^{p(y-y_p)}$. On any fixed window about $y_p$, it tends uniformly to $B$, and $F_p\to1$. For $r>G(B)$ choose a fixed, long cutoff and the trial \eqref{eq:trial} from the optimality proof, centered at $y_p$. Its energy is negative uniformly over the admissible histories for sufficiently small $p$. This gives the upper bound on the supremum.
+
+For the reverse inequality fix $0\le\beta<B$. The ideal constant-speed model has $r_1\ge G(\beta)$ since $F_p\le1$. To make it admissible, freeze its axes until $y_0=y_p+p^{-1}\log(\alpha_f/2)$, with $2\beta/B<\alpha_f<2$, then rotate at speed $\beta$. Match the ideal orientation for $y\ge y_0$. The change in the normalized weight is supported in $y\le y_0$, and its supremum norm is at most $2F_p(y_0-y_p)=2e^{-(\alpha_f-2-2\log(\alpha_f/2))/p}$. The normalized weighted resolvent, written as $H_0^{-1/2}F_pRDR^*H_0^{-1/2}$ for $H_0=-\partial_y^2+1/4$, changes in norm by at most four times that bound. Hence $\liminf r_1\ge G(\beta)$ by the reciprocal largest-eigenvalue formula. Send $\beta\uparrow B$. This freeze preserves both stiffness eigenvalues and \eqref{eq:speed} at every time.
+
+To prove \eqref{eq:uniform-ceiling}, consider any sequence $p\downarrow0$ and ratios $\kappa_p$. Pass to a subsequence with $\kappa_p\to\kappa_0\in[0,1]$. For $0<\kappa_0<1$ use the fixed-window upper-bound test above, choosing $k,v$ from a negative Fourier mode for the limiting ratio at any $r>27/64$. The speed bounds and masses converge uniformly on that window, so the test is negative for all sufficiently small $p$, independently of the histories. If $\kappa_0=0$, then $B_p\to0$, and the same axis-following test with $k=0$, $v=e_1$ is negative at any $r>1/4$ on a long fixed window. If $\kappa_0=1$, use a fixed direction and $RDR^*\succeq\kappa_p I$ instead. This proves the uniform upper limit; the fixed ratio $1/9$ supplies the matching lower limit.
+
+Finally $RDR^*\preceq I$ implies $r_1$ is at least the first scalar threshold for the strong axis. Fixed axes attain it. The scalar form is bounded below by $1/4-r$, and a long cutoff about $y_p$ gives negative energy at any $r>1/4$ for small $p$. Its threshold therefore tends to $1/4$. More quantitatively, choose $c>0$ with $r e^{-c^2}>1/4$. On $|y-y_p|\le c/\sqrt p$, the rescaled envelope converges uniformly to $e^{-x^2}$, $x=\sqrt p(y-y_p)$. Hence $rF_p-1/4$ is bounded below by some $\gamma>0$ on this interval. Dirichlet sine tests yield at least $2c\sqrt\gamma/(\pi\sqrt p)-1$ negative modes. If also $r<G(B)$, choose fixed $\beta<B$ with $r<G(\beta)$; the early-freeze estimate keeps the rotating threshold above $r$ for all sufficiently small $p$.
+\end{proof}
+
+\subsection{An explicit finite-parameter contrast}\label{app:example}
+Take $\kappa=1/9$, $r=3/10$. Freeze rotation at speed $\beta=1/4$ with $\alpha_f=3/2$ in the preceding proof (so $2\beta/B<\alpha_f<2$). Its ideal threshold is $5/16$; its normalized weighted resolvent after freezing has norm at most
+\[
+ 16/5+8\exp[-(3/2-2-2\log(3/4))/p]<10/3\qquad(0<p\le1/100).
+\]
+It has no returns. With fixed axes, on $|y-y_p|\le 1/(4\sqrt p)$ the estimate $e^s-1-s\le s^2e^{|s|}/2$ gives $F_p>0.93$ for $p\le1/100$. Sine tests on this interval in the strong channel give at least $\sqrt{0.029}/(2\pi\sqrt p)-1$ negative modes, since $r(0.93)-1/4=0.029$. Restricting to $0<p\le1/6400$ gives the positive bound \eqref{eq:contrast}. No positive lower bound is asserted by that formula at $p=1/100$.
+
+For Fig.~\ref{fig:regimes}(b), the weak channel is nonnegative since $r\kappa<1/4$. In the strong channel use $x=\sqrt p(y-y_p)$ and the form $-p\partial_x^2+1/4-rF_p(x/\sqrt p)$. Its potential is nonnegative outside $[-3,3]$ for the plotted $p\le1/100$. Dirichlet and Neumann cuts at the endpoints bracket its negative index. On each cell of a grid containing zero, the potential extrema occur at endpoints. Replacing it by its upper or lower step envelope and propagating the scalar phase through the constant cells gives lower and upper counts, respectively. The code refines the cell width where the counts disagree; it uses floating-point rather than interval arithmetic. After refinement the two counts agreed at all $187$ sampled values of $p$.
+
+\subsection{The local count}\label{app:local}\ReaderPartOf{thm:local}
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+If $r\le1/4$, the form is nonnegative and both sides vanish. Let $r>1/4$. Since $F_p$ increases up to
+$y_p$ and decreases afterwards, $A_p$ is an interval. Off $A_p$ the form is nonnegative on all $H^1$
+functions, because $RDR^*\preceq I$.
+
+\emph{One window.} Let $J$ be an interval of length $\ell$, and take constant speed $\beta$ and
+constant coupling $g\in[0,r]$. We claim that the negative index of \eqref{eq:rotform} on either $H^1_0(J)$ or
+$H^1(J)$ is $\ell\nu_\beta(g)+O(1)$, with error at most $5$. For periodic functions the index is the
+number of points of $(2\pi/\ell)\mathbb Z$, with multiplicity, at which $E_-$ or $E_+$ is negative. As
+functions of $\xi^2$, $E_+$ is increasing and $E_-$ is convex. So $\{E_+<0\}$ is at most one interval
+and $\{E_-<0\}$ at most two, and each interval contributes an error of at most $1$. The spaces
+$H^1_0\subset H^1_{\rm per}\subset H^1$ of $\mathbb C^2$-valued functions have successive
+codimension $2$, which adds at most $2$.
+
+\emph{Proof of (i).} Cut $A_p$ at $y_p$, and cut each side into $m$ equal windows. Their lengths are
+at most $\ell=Cp^{-1/2}/m$. Restricting to functions that vanish at the cuts lowers the index, and
+allowing jumps there raises it. The form decreases as the coupling increases, so on each window we may
+replace the coupling by its minimum in the first case and by its maximum in the second. By
+Lemma~\ref{lem:halfline} and the first step, $N(\infty)$ and $\int\nu_\beta(rF_p(y-y_p))\dd y$ both lie between
+\[
+ \sum_J|J|\,\nu_\beta(r\min_JF_p)-10m
+ \qquad\text{and}\qquad
+ \sum_J|J|\,\nu_\beta(r\max_JF_p)+10m .
+\]
+Both $E_\pm$ decrease in $g$, since $\partial_gE_+\le-a_0+b_0=-\kappa$. Thus $\nu_\beta$ is
+nondecreasing, and on each side of $y_p$ the difference of the two sums telescopes to at most
+$\ell\nu_\beta(r)$. The total error is $O(m+p^{-1/2}/m)$. Choose $m\sim p^{-1/4}$.
+
+It remains to insert the Gaussian. Put $y-y_p=p^{-1/2}x$ and define $s$, with the sign of $x$, by
+$s^2=\frac2p(e^{\sqrt p\,x}-1-\sqrt p\,x)$, so that $F_p=e^{-s^2}$. On the bounded range in use,
+$s$ is smooth in $(x,\sqrt p)$ and $dx/ds=1-\frac13\sqrt p\,s+O(p)$. The middle term is odd and
+integrates to zero. Hence
+$\int\nu_\beta(rF_p)\dd y=p^{-1/2}\bigl(\mathcal I_\beta(r)+O(p)\bigr)$.
+
+\emph{Proof of (ii).} Let $\delta_p=\sup_{A_p}|\vartheta_p'-\beta|$, and let $0<\rho<1$. In the
+moving frame,
+\[
+ |w'+\vartheta_p'Jw|^2\ge(1-\rho)|w'+\beta Jw|^2-\rho^{-1}\delta_p^2|w|^2 ,
+\]
+and there is a matching upper bound with $1+\rho$ and $+(1+\rho^{-1})\delta_p^2|w|^2$. The
+two comparison forms again have constant coefficients on each window, with bands of the same shape, so
+the argument for (i) applies to them. Let $p\downarrow0$ and then $\rho\downarrow0$. The perturbed
+densities converge to $\nu_\beta(g)$ for each $g$, because the zero set of $E_\pm$ is finite, and they
+are uniformly bounded. Dominated convergence finishes the proof.
+\end{proof}
+
+For Fig.~\ref{fig:reversal}, $\mathcal I_\beta$ is computed by adaptive quadrature from the exact roots of $E_+E_-$. The direct counts use a three-point discretization of the log-time operator, with the orientation \eqref{eq:maxschedule}, and count negative pivots in a block $LDL^*$ factorization. Halving the mesh from $0.02$ to $0.01$ left unchanged all sixteen comparison counts at $p=10^{-4}$ and $10^{-5}$.
+
+\subsection{Search with a varying ratio}\label{app:search}
+For the numerical evidence behind Conjecture~\ref{conj:ceiling}, put $M(y)=t^2Q$ and take it periodic in $y$ up to a rotation. Between grid points at distance $h$, with $E=e^{2h}$, the exact condition $M_{i+1}\preceq EM_i$ limits the relative turn $\delta$ by
+\[
+ \sin^2\delta\le\frac{(E-1)(E\kappa_i-\kappa_{i+1})}{E(1-\kappa_i)(1-\kappa_{i+1})},\qquad \kappa_{i+1}\le E\kappa_i .
+\]
+The threshold is the bottom of the Bloch spectrum of $-\partial_y^2+1/4$ relative to $M$. An evolution strategy varied the period, eight ratio nodes and eight turning fractions from sixteen random starts, with $24$ grid points; the best path of each run was recomputed with $96$ and $192$. The largest value at $192$ points was $0.42179$, compared with $0.42188$ for uniform turning on the same kind of grid. This is a search, not a bound.
+
+\section{Proofs: the critical scaling limits}\label{app:limits}\ReaderPartOf{thm:beam}
+\subsection{Finite observation windows and detuning}\label{app:windows}
+
+\begin{proof}[Proof of Theorem~\ref{thm:beam}]
+Set $h=L^{-1}$, $x=hy$, and $(u,v)=(f(x),h b(x))$. Subtract the critical mass from the generalized Rayleigh form, using \eqref{eq:square}. After division by $h^4$, the quotient is
+\[
+ \frac{h^{-2}\|f'-2\beta_c b\|^2+\|b'\|^2}{\|f\|^2+\kappa h^2\|b\|^2},\qquad f,b\in H_0^1(0,1).
+\]
+Normalize the denominator to one. Bounded energy gives a bounded $H^1$ norm for $b$ by Poincar\'e, and for $f$ by the penalty. Compactness implies $f'=2\beta_c b$ in the limit. Both $f$ and $b$ have zero boundary trace, hence $f\in H_0^2(0,1)$: the slope conditions are generated by the second component. The liminf is at least $\|f''\|^2/(4\beta_c^2)$, with $\|f\|=1$. Conversely $b=f'/(2\beta_c)$ for smooth clamped $f$ gives the limiting quotient. Min--max gives convergence of each fixed eigenvalue (for a lower bound, extract the first $j$ normalized eigenvectors, whose limiting first components are orthonormal). By the index theorem, the first return is bracketed by the lengths at which $g_1(L)$ is respectively above and below $g$. Evaluating at $(1\pm o(1))$ times the predicted length (or first using fixed relative errors and then sending them to zero) gives \eqref{eq:first} using $\mu_1=k_1^4$.
+\end{proof}
+
+\begin{proposition}[Finite-window detuning]\label{prop:detune}
+Let $\beta_L\to\beta_c$ with $L^2[(1-\kappa)/4-(3+\kappa)\beta_L^2]\to\eta$ and let $g_j(L,\beta_L)$ be the inverse-square Dirichlet thresholds on $(1,e^L)$. With $g_0(L)=1/4+\beta_L^2$, for each fixed $j$,
+\[
+ L^4(g_j(L,\beta_L)-g_0(L))\longrightarrow
+ \lambda_j\left(\frac{\partial_s^4-\eta\partial_s^2}{4\beta_c^2}\right),\quad f\in H_0^2(0,1)
+\]
+where the operator is defined by its clamped quadratic form. The ideal rotation is admissible when $|\beta_L|\le B$, in particular for all large $L$ if $\beta_c<B$.
+\uses{eq:gc}
+\end{proposition}\uses{thm:beam}
+\begin{proof}
+Use the same rescaling as in Theorem~\ref{thm:beam}, now completing the square at $g_0(L)$. The only changes in its numerator are replacing $\beta_c$ by $\beta_L$ and adding $\Delta_{\beta_L} L^2\|b\|^2$. Negative detuning is controlled as follows. Put $h=L^{-1}$ and $Z=(f'-2\beta_L b)/h$. Integration by parts gives
+\[
+ 2\beta_L\|b\|^2\le\|f\|\|b'\|+h\|Z\|\|b\|.
+\]
+After normalization of the denominator, $\|f\|\le1$. Young's inequality absorbs any bounded negative multiple of $\|b\|^2$ into half the $\|b'\|^2$ and $\|Z\|^2$ terms, up to a uniform constant for sufficiently small $h$. Thus bounded energy still gives the same compactness as in the beam proof, with $b\to f'/(2\beta_c)$ strongly in $L^2$. The additional term converges to $\eta\|f'\|^2/(4\beta_c^2)$. The same recovery tests and fixed-index min--max prove the result.
+\end{proof}
+
+\subsection{Confinement by the stretched-exponential envelope}\label{app:envelope}
+For $p\downarrow0$ the quartic cost competes with the Gaussian profile from \eqref{eq:envelope}. The balance is $L^{-4}\asymp pL^2$. The next theorem describes the whole low spectrum in this limit.
+\begin{theorem}[Quartic crossover]\label{thm:cross}
+Use the ideal (not necessarily monotone) constant-log-speed profile with $\beta_p\to\beta_c$ (generalized eigenvalues as in Section~\ref{sec:smallp}). Put $r_0(p)=1/4+\beta_p^2$ and suppose
+\[
+ \frac{(1-\kappa)/4-(3+\kappa)\beta_p^2}{p^{1/3}}\to\eta\in\R.
+\]
+Then, for each fixed $j$,
+\begin{equation}\label{eq:cross}
+ \boxed{\frac{r_j(p)-r_0(p)}{p^{2/3}}\longrightarrow\lambda_j\!\left(-g_c\partial_\xi^2+\frac{\xi^4+\eta\xi^2}{4\beta_c^2}\right).}
+\end{equation}
+If $\beta_c<B$, the limit also holds for the admissible frozen-early orientations in the proof of Theorem~\ref{thm:stretched}. At $r=r_0+p^{2/3}z$ away from limiting eigenvalues, the total return count converges to the number of these eigenvalues below $z$.
+\uses{eq:gc,eq:envelope}
+\end{theorem}\uses{thm:beam,thm:stretched,eq:square}
+
+\ReaderFigure{Three quartic potentials: two wells, one flat minimum and one narrower well. Beside them, the ratio of computed to limiting shifts for the first two thresholds, which climbs to one as the aging exponent falls.}
+\begin{figure}[ht]
+\centering
+\input{figures/crossover}
+\caption{The quartic oscillator of Theorem~\ref{thm:cross}, in frequency space. (a) Detuning $\eta$ controls the passage from two wells to a quartic minimum to one well. (b) At $\eta=0$, independent numerical discretizations of the two-channel form and the quartic oscillator converge to the same scaled shifts ($\kappa=1/9$). }\label{fig:crossover}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cross}]
+Put $h=p^{1/6}$, $x=h(y-y_p)$ and $(u,v)=(f(x),h b(x))$. Denote the numerator of the detuning condition by $\Delta_p$. Completing the square, subtracting $r_0$ times the weighted mass, and dividing the generalized quotient by $h^4$ yields the exact numerator
+\begin{equation}\label{eq:scaled}\begin{split}
+ \mathcal E_p={}&h^{-2}\|f'-2\beta_p b\|^2+\|b'\|^2+(\Delta_p/h^2)\|b\|^2\\
+ &+r_0\int V_p(x)(|f|^2+\kappa h^2|b|^2)\dd x,
+ \qquad V_p(x)=\frac{1-F_p(x/h)}{h^4},
+\end{split}\end{equation}
+with denominator $\int F_p(x/h)(|f|^2+\kappa h^2|b|^2)\dd x$. On compacts, $V_p\to x^2$ and $F_p\to1$ uniformly. The bound $V_p\ge c\min(x^2,h^{-4})$ holds for small $p$: Taylor bounds prove it on $|x|\le h^{-2}$, and monotonicity on each side of the maximum extends it outside.
+
+The compactness argument works even for $\eta<0$. Normalize the denominator to one. Write $Z_p=(f'-2\beta_p b)/h$. Integration by parts gives $2\beta_p\|b\|^2\le\|f\|\|b'\|+h\|Z_p\|\|b\|$. Young's inequality bounds the negative detuning term below by $-\tfrac12\|b'\|^2-C\|f\|^2-Ch^2\|Z_p\|^2$. Also $\|f\|^2\le1+h^4\int V_p|f|^2$. Thus for bounded energy the penalty, $H^1$ norms of $f,b$, and the potential integral are bounded uniformly. The potential bound gives tightness of $f$ and compactness gives $f\to f_*$ strongly in $L^2$, along a subsequence; $b\rightharpoonup b_*$ in $H^1$, with $f_*'=2\beta_c b_*$. For the differences the residual is $f' - f_*' - 2\beta_p(b-b_*)=hZ_p+2(\beta_p-\beta_c)b_*\to0$ in $L^2$. The same integration-by-parts estimate then gives $b\to b_*$ strongly in $L^2$. The limiting normalization is $\|f_*\|=1$. The liminf is therefore at least
+\[
+ \frac{\|f_*''\|^2+\eta\|f_*'\|^2}{4\beta_c^2}+g_c\|x f_*\|^2.
+\]
+For the converse use smooth compactly supported $f$ and $b=f'/(2\beta_p)$; the penalty vanishes and all remaining terms converge to this expression. Smooth compact tests form a core of $H^2\cap L^2(x^2\dd x)$ by cutoff and mollification. The limiting form has compact resolvent by spatial tightness and local compactness. Fourier transformation gives precisely the operator in \eqref{eq:cross}. Fixed-index min--max as in Theorem~\ref{thm:beam} proves the asserted spectral convergence. The count follows by comparing the two fixed eigenvalues surrounding $z$. The early-freeze norm estimate in Theorem~\ref{thm:stretched} changes each fixed threshold by $O(e^{-c/p})$, negligible on the $p^{2/3}$ scale.
+\end{proof}
+
+\input{disclosure}
+
+\begin{thebibliography}{99}
+\bibitem{kt} E.~V.~Krisner and W.~C.~Troy, New insights into the behavior of the classic aging spring problem,
+\emph{Discrete Contin. Dyn. Syst.} \textbf{46} (2026), 331--347, \href{https://doi.org/10.3934/dcds.2025102}{doi:10.3934/dcds.2025102}.
+\bibitem{chengwu} H.~Cheng and T.~T.~Wu, An aging spring, \emph{Stud. Appl. Math.} \textbf{49} (1970), 183--185,
+\href{https://doi.org/10.1002/sapm1970492183}{doi:10.1002/sapm1970492183}.
+\bibitem{longmatrix} C.~D.~Long, \emph{Escape and limiting speed in systems of aging springs},
+\href{https://hexagonmath.org/2612.07726v2}{Hexagon preprint 2612.07726v2} (2026).
+\bibitem{longconnection} C.~D.~Long, \emph{A connection formula for strongly coupled aging springs},
+\href{https://hexagonmath.org/2612.07727v2}{Hexagon preprint 2612.07727v2} (2026).
+\bibitem{longscalar} C.~D.~Long, \emph{Aging oscillators beyond exponential decay: A quantitative Bessel connection formula with a varying order},
+\href{https://hexagonmath.org/2612.07724v2}{Hexagon preprint 2612.07724v2} (2026).
+\bibitem{cohen} A.~R.~Cohen, \emph{Explicit zero counts and a sharp no-return criterion for springs of decreasing stiffness},
+\href{https://www.alphaxiv.org/abs/2612.aging-spring-zero-counts-no-return}{alphaXiv preprint, version 2} (2026).
+\bibitem{calvert} J.~M.~Calvert and W.~D.~Davison, Oscillation theory and computational procedures for matrix Sturm--Liouville eigenvalue problems, with an application to the hydrogen molecular ion,
+\emph{J. Phys. A: Gen. Phys.} \textbf{2} (1969), 278--292, \href{https://doi.org/10.1088/0305-4470/2/3/006}{doi:10.1088/0305-4470/2/3/006}.
+\bibitem{schulz} H.~Schulz-Baldes and L.~Urban, Space versus energy oscillations of Pr\"ufer phases for matrix Sturm--Liouville and Jacobi operators,
+\emph{Electron. J. Differential Equations} \textbf{2020}, no.~76, 1--23, \href{https://doi.org/10.58997/ejde.2020.76}{doi:10.58997/ejde.2020.76}.
+\bibitem{ruddA} T.~Rudd, \emph{Working Notes in Mathematics and Statistics, Part A: Statistics and Information} (2026),
+Chapters 4 (\emph{Stein's Effect as a Schr\"odinger Condition}), 35 (\emph{In the Light Cone, Hardy's Inequality for the Wave Operator Has Constant One in Every Dimension})
+and 75 (\emph{Singularity Taxonomy of Differential Operators and Fluctuation Phase Transitions for Linear Diffusions}),
+\href{https://doi.org/10.5281/zenodo.25574602}{Zenodo, doi:10.5281/zenodo.25574602}.
+\bibitem{solomyak} M.~Solomyak, On a class of spectral problems on the half-line and their applications to multi-dimensional problems,
+\emph{J. Spectr. Theory} \textbf{3} (2013), 215--235, \href{https://doi.org/10.4171/JST/43}{doi:10.4171/JST/43}.
+\bibitem{gutman} N.~Gutman, L.~C.~Botten, A.~A.~Sukhorukov and C.~M.~de~Sterke, Degenerate band edges in optical fiber with multiple grating: efficient coupling to slow light,
+\emph{Opt. Lett.} \textbf{36} (2011), 3257--3259, \href{https://doi.org/10.1364/OL.36.003257}{doi:10.1364/OL.36.003257}.
+\bibitem{bottcherwidom} A.~B\"ottcher and H.~Widom, \emph{From Toeplitz eigenvalues through Green's kernels to higher-order Wirtinger--Sobolev inequalities},
+\href{https://arxiv.org/abs/math/0412269v1}{arXiv:math/0412269v1} (2004).
+\bibitem{cgo} L.-Y.~Chen, N.~Goldenfeld and Y.~Oono, Renormalization group and singular perturbations: Multiple scales, boundary layers, and reductive perturbation theory,
+\emph{Phys. Rev. E} \textbf{54} (1996), 376--394, \href{https://doi.org/10.1103/PhysRevE.54.376}{doi:10.1103/PhysRevE.54.376}.
+\bibitem{kurasovnaboko} P.~Kurasov and S.~Naboko, Wigner--von Neumann perturbations of a periodic potential: spectral singularities in bands,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{142} (2007), 161--183, \href{https://doi.org/10.1017/S0305004106009583}{doi:10.1017/S0305004106009583}.
+\bibitem{moroz} S.~Moroz and R.~Schmidt, Nonrelativistic inverse square potential, scale anomaly, and complex extension,
+\emph{Ann. Phys.} \textbf{325} (2010), 491--513, \href{https://doi.org/10.1016/j.aop.2009.10.002}{doi:10.1016/j.aop.2009.10.002}.
+\bibitem{lin} Y.-J.~Lin, K.~Jim\'enez-Garc\'ia and I.~B.~Spielman, Spin--orbit-coupled Bose--Einstein condensates,
+\emph{Nature} \textbf{471} (2011), 83--86, \href{https://doi.org/10.1038/nature09887}{doi:10.1038/nature09887}.
+\bibitem{ekk} T.~Ekholm, H.~Kova\v{r}\'ik and D.~Krej\v{c}i\v{r}\'ik, A Hardy inequality in twisted waveguides,
+\emph{Arch. Ration. Mech. Anal.} \textbf{188} (2008), 245--264, \href{https://doi.org/10.1007/s00205-007-0106-0}{doi:10.1007/s00205-007-0106-0}.
+\bibitem{exner} P.~Exner and H.~Kova\v{r}\'ik, Spectrum of the Schr\"odinger operator in a perturbed periodically twisted tube,
+\emph{Lett. Math. Phys.} \textbf{73} (2005), 183--192, \href{https://doi.org/10.1007/s11005-005-0016-8}{doi:10.1007/s11005-005-0016-8}.
+\bibitem{briet} P.~Briet, H.~Kova\v{r}\'ik, G.~Raikov and E.~Soccorsi, Eigenvalue asymptotics in a twisted waveguide,
+\emph{Comm. Partial Differential Equations} \textbf{34} (2009), 818--836, \href{https://doi.org/10.1080/03605300902892337}{doi:10.1080/03605300902892337}.
+\bibitem{raikov} G.~Raikov, Spectral asymptotics for waveguides with perturbed periodic twisting,
+\emph{J. Spectr. Theory} \textbf{6} (2016), 331--372, \href{https://doi.org/10.4171/JST/126}{doi:10.4171/JST/126}.
+\bibitem{devries} H.~de~Vries, Rotatory power and other optical properties of certain liquid crystals,
+\emph{Acta Cryst.} \textbf{4} (1951), 219--226, \href{https://doi.org/10.1107/S0365110X51000751}{doi:10.1107/S0365110X51000751}.
+\bibitem{kutterwarner} S.~Kutter and M.~Warner, \emph{Reflectivity of cholesteric liquid crystals with spatially varying pitch},
+\href{https://arxiv.org/abs/cond-mat/0304679v2}{arXiv:cond-mat/0304679v2} (2003).
+\bibitem{braunecker} B.~Braunecker, G.~I.~Japaridze, J.~Klinovaja and D.~Loss, Spin-selective Peierls transition in interacting one-dimensional conductors with spin-orbit interaction,
+\emph{Phys. Rev. B} \textbf{82} (2010), 045127, \href{https://doi.org/10.1103/PhysRevB.82.045127}{doi:10.1103/PhysRevB.82.045127}.
+\bibitem{kirillovlevi} O.~N.~Kirillov and M.~Levi, \emph{Rotating saddle trap as Foucault's pendulum},
+\href{https://arxiv.org/abs/1501.03658v4}{arXiv:1501.03658v4} (2015).
+\bibitem{hasil} P.~Hasil, Conditional oscillation of half-linear differential equations with periodic coefficients,
+\emph{Arch. Math. (Brno)} \textbf{44} (2008), 119--131, \href{http://dml.cz/dmlcz/116929}{dml.cz/dmlcz/116929}.
+\bibitem{schmidt} K.~M.~Schmidt, Critical coupling constants and eigenvalue asymptotics of perturbed periodic Sturm--Liouville operators,
+\emph{Comm. Math. Phys.} \textbf{211} (2000), 465--485, \href{https://doi.org/10.1007/s002200050822}{doi:10.1007/s002200050822}.
+\bibitem{kirschsimon} W.~Kirsch and B.~Simon, Corrections to the classical behavior of the number of bound states of Schr\"odinger operators,
+\emph{Ann. Phys.} \textbf{183} (1988), 122--130, \href{https://doi.org/10.1016/0003-4916(88)90248-5}{doi:10.1016/0003-4916(88)90248-5}.
+\bibitem{hassell} A.~Hassell and S.~Marshall, Eigenvalues of Schr\"odinger operators with potential asymptotically homogeneous of degree $-2$,
+\emph{Trans. Amer. Math. Soc.} \textbf{360} (2008), 4145--4167, \href{https://doi.org/10.1090/S0002-9947-08-04479-6}{doi:10.1090/S0002-9947-08-04479-6}.
+\bibitem{brattan} D.~K.~Brattan, O.~Ovdat and E.~Akkermans, Scale anomaly of a Lifshitz scalar: A universal quantum phase transition to discrete scale invariance,
+\emph{Phys. Rev. D} \textbf{97} (2018), 061701, \href{https://doi.org/10.1103/PhysRevD.97.061701}{doi:10.1103/PhysRevD.97.061701}.
+\end{thebibliography}
+\end{document}

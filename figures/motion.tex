@@ -1,0 +1,19 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.75cm},returns axis]
+\nextgroupplot[title={(a) The same push, two springs},xlabel={Time $t$},ylabel={Distance from home},
+ xmin=0,xmax=8.1,ymin=-6,ymax=125,xtick={0,2.302585,4.60517,6.907755},xticklabels={1,10,100,{1,000}}]
+\draw[secondary,thin] (axis cs:0,0)--(axis cs:8.1,0);
+\addplot[turning] table[x=y,y=turning] {figures/data/motion-push.dat};
+\addplot[fixed] table[x=y,y=fixed] {figures/data/motion-push.dat};
+\fill[blue] (axis cs:7.619473,0) circle (2pt);
+\node[red,anchor=east,font=\small] at (axis cs:4.6,88) {turning axes};
+\node[blue,font=\small] at (axis cs:5.6,13) {fixed axes};
+\draw[blue,thin] (axis cs:7.619473,3)--(axis cs:7.45,42);
+\node[blue,anchor=south east,align=right,font=\small,inner sep=1pt] at (axis cs:8.1,43) {home at\\$t\approx2{,}040$};
+\nextgroupplot[title={(b) The best try from any direction},xlabel={Time $t$},ylabel={Nearest launch: distance$\,/\sqrt t$},ylabel style={font=\footnotesize},
+ xmin=0,xmax=25,ymin=-.12,ymax=2.9,xtick={0,4.60517,9.21034,13.815511,18.420681,23.025851},xticklabels={1,$10^2$,$10^4$,$10^6$,$10^8$,$10^{10}$}]
+\draw[secondary,thin] (axis cs:0,0)--(axis cs:25,0);
+\addplot[turning] table[x=y,y=turning] {figures/data/motion-nearest.dat};
+\addplot[fixed] table[x=y,y=fixed] {figures/data/motion-nearest.dat};
+\end{groupplot}
+\end{tikzpicture}

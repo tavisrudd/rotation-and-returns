@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.75cm},returns axis]
+\nextgroupplot[title={(a) Universal quartic potential},xlabel={$\xi$},ylabel={Potential},xmin=-1.5,xmax=1.5,ymin=-4,ymax=18,
+ legend columns=3]
+\addplot[fixed] table[x=xi,y=minus] {figures/data/crossover-potential.dat};
+\addlegendentry{$\eta=-2$}
+\addplot[turning] table[x=xi,y=zero] {figures/data/crossover-potential.dat};
+\addlegendentry{$\eta=0$}
+\addplot[ochre,line width=1pt,dash pattern=on 5pt off 1.5pt on 1pt off 1.5pt] table[x=xi,y=plus] {figures/data/crossover-potential.dat};
+\addlegendentry{$\eta=2$}
+\nextgroupplot[title={(b) Independent discretizations},xlabel={$p$},ylabel={Scaled shift / limiting shift},xmode=log,x dir=reverse,
+ xmin=7e-9,xmax=1.5e-4,ymin=.95,ymax=1.009,xtick={1e-4,1e-6,1e-8},ytick={.95,.96,.97,.98,.99,1},
+ yticklabels={0.95,0.96,0.97,0.98,0.99,1.00},legend columns=3]
+\addplot[fixed,mark=*,mark size=1.6pt] table[x=p,y=first] {figures/data/crossover-shifts.dat};
+\addlegendentry{Threshold 1}
+\addplot[turning,mark=square*,mark size=1.6pt,mark options={solid}] table[x=p,y=second] {figures/data/crossover-shifts.dat};
+\addlegendentry{Threshold 2}
+\addplot[secondary,densely dotted,semithick] coordinates {(1.5e-4,1) (7e-9,1)};
+\addlegendentry{Limit}
+\end{groupplot}
+\end{tikzpicture}

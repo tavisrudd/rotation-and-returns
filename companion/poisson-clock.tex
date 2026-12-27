@@ -1,0 +1,75 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta,calc}
+\pgfplotsset{compat=1.18}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{ochre}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\,\mathrm d}
+% Fixed axes are solid and blue, turning axes dashed and red, so that both read in grey.
+\pgfplotsset{
+  fixed/.style={blue,line width=1.1pt},
+  turning/.style={red,line width=1.1pt,dash pattern=on 4pt off 1.6pt},
+  returns axis/.style={scale only axis,width=5.7cm,height=3.7cm,axis lines=left,axis line style={-,secondary},
+    tick style={secondary,thin},major tick length=2.5pt,tick align=outside,minor tick num=0,
+    label style={font=\small},tick label style={font=\footnotesize},
+    title style={font=\small,at={(-.12,1.03)},anchor=south west},
+    legend style={draw=none,fill=none,font=\footnotesize,at={(0,-.31)},anchor=north west,cells={anchor=west},inner sep=0pt,/tikz/every even column/.append style={column sep=5pt},legend image post style={xscale=.62,every mark/.append style={xscale=1.6129}}}}}
+\setlength{\emergencystretch}{2em}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\hypersetup{pdftitle={A Poisson Clock for a Linear Oscillator},pdfsubject={An exact random stick-breaking identity for linear oscillators}}
+\input{reader-annotations}
+\newcommand{\E}{\mathbb E}
+
+\title{A Poisson Clock for a Linear Oscillator\\[5pt]\large An exact random stick-breaking identity}
+\author{Tavis Rudd}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Random cuts reproduce deterministic motion}\label{sec:cuts}
+Even an ordinary harmonic oscillator has the identity
+\[
+ \cos(\sqrt g\,T)=\E\prod_{(a,b)}\left(1-g\frac{b^2-a^2}{2}\right),
+\]
+where the intervals $(a,b)$ are the fragments of $(0,T)$ made by Poisson cuts of rate $\dd t/t$. This random stick-breaking formula is a special case of an elementary representation for the matrix equation $Y''+gQ(t)Y=0$, where $Q$ is real, continuous and locally bounded.
+
+Keep a completed-product matrix $U$ constant between cuts, let the current-product matrix satisfy $W'=-gtQ(t)U$, and at a cut reset $(U,W)\mapsto(W,W)$. With $Y(0)=0$, $Y'(0)=I$, and the limiting initial state $U=W=I$, the process in Fig.~\ref{fig:clock} satisfies exactly
+\begin{equation}\label{eq:reset}
+ \boxed{Y(t)=t\E U(t),\qquad Y'(t)=\E W(t).}
+\end{equation}
+\ReaderFigure{A line from zero to T with cuts that crowd towards zero and no cut after the last one at s. Beside it, over three fragments, the product U is constant between cuts while W falls, and at each cut U drops to the value of W.}
+\begin{figure}[ht]
+\centering
+\input{figures/clock}
+\caption{One realization of the auxiliary random clock. (a) The last cut before $T$ is uniform: the event that it precedes $s$ has probability $s/T$. (b) On each fragment, $U$ is constant and $W$ drifts; each cut copies $W$ into $U$. The right panel shows an illustrative finite portion of the process for constant stiffness.}\label{fig:clock}
+\end{figure}
+
+Why? The last cut before $t$ is uniform on $(0,t)$, because the probability of no cut in $(s,t)$ is $s/t$. Thus $t\E U(t)=\int_0^t\E W(s)\dd s$, and differentiation recovers the original equation. Section~\ref{app:clock} justifies the infinite cuts at zero and relates the scalar case to a Fredholm determinant. The randomness is auxiliary, not a claim that the physical spring experiences noise. The construction also applies to coupled springs without any commutativity assumption.
+
+\section{Justification of the Poisson clock}\label{app:clock}
+For locally bounded $Q$ and $g\geq0$, the product over all cut fragments converges at zero, since the sum of the norms of the perturbations of $I$ is at most $g\int_0^t s\|Q(s)\|\dd s$. The configuration before the last cut has the ordinary earlier Poisson law. Consequently $t\E U(t)=\int_0^t\E W(s)\dd s$; differentiating the expected drift gives $Y''=-gQY$. This proof does not assume commuting stiffness matrices. The intensity is forced within this two-variable reset ansatz: if $Y=a(t)\E U$ and the reset rate is $\lambda(t)$, the equality $Y'=\E W$ for arbitrary states requires $a'=1$ and $a\lambda=1$.
+
+In the scalar case, when $q\geq0$ and $\int tq<\infty$, this also gives
+\[
+ Y'(\infty)=\E\prod_B\left(1-g\int_B tq(t)\dd t\right)=\det(I-gK_q),\qquad
+ K_q(s,t)=\sqrt{q(s)q(t)}\min(s,t).
+\]
+Indeed the probability that ordered marks lie in distinct fragments is $\prod_{j>1}(1-t_{j-1}/t_j)$, exactly the normalized principal minor. Expanding the product gives the absolutely convergent Fredholm series. The determinant and renewal-minor machinery has classical precedents \cite{gm,soshnikov}. The representation is auxiliary randomness, not physical noise or a guarantee of efficient simulation.
+
+\input{disclosure}
+
+\begin{thebibliography}{99}
+\bibitem{gm} F.~Gesztesy and K.~A.~Makarov, (Modified) Fredholm determinants for operators with matrix-valued semi-separable integral kernels revisited,
+\emph{Integr. Equ. Oper. Theory} \textbf{47} (2003), 457--497, \href{https://arxiv.org/abs/math/0312267}{arXiv:math/0312267}.
+\bibitem{soshnikov} A.~Soshnikov, Determinantal random point fields, \emph{Russian Math. Surveys} \textbf{55} (2000), 923--975,
+\href{https://doi.org/10.1070/RM2000v055n05ABEH000321}{doi:10.1070/RM2000v055n05ABEH000321}.
+\end{thebibliography}
+\end{document}

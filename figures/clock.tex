@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\begin{scope}[x=5.6cm,y=2.2cm]
+\node[anchor=west,font=\small] at (-.03,1.36) {(a) The last cut is uniform};
+\draw[secondary,semithick] (0,.55)--(.67,.55);
+\draw[red,line width=1.6pt] (.67,.55)--(1,.55);
+\foreach \t in {.017,.04,.085,.18,.36,.67} \draw[ochre,line width=.9pt] (\t,.42)--(\t,.68);
+\node[font=\small] at (0,.24) {$0$}; \node[font=\small] at (.67,.24) {$s$}; \node[font=\small] at (1,.24) {$T$};
+\draw[red,thin] (.84,.58)--(.84,.86) node[above,font=\small,inner sep=1pt] {No later cut};
+\node[font=\small] at (.5,-.12) {$\Pr(\mathrm{last\ cut}\le s)=s/T$};
+\end{scope}
+\begin{axis}[returns axis,at={(7.6cm,-.1cm)},anchor=south west,title={(b) Drift, then reset},xlabel={Physical time (a fragment of one path)},
+ ylabel={Product},xmin=.25,xmax=1.53,ymin=0,ymax=1.08,legend columns=3]
+\addplot[fixed] table[x=t,y=U] {figures/data/clock.dat};
+\addlegendentry{$U$}
+\addplot[turning] table[x=t,y=W] {figures/data/clock.dat};
+\addlegendentry{$W$}
+\addplot[ochre,densely dotted,semithick] coordinates {(.8,0) (.8,1.08)};
+\addlegendentry{cut}
+\addplot[ochre,densely dotted,semithick] coordinates {(1.17,0) (1.17,1.08)};
+\fill[ochre] (axis cs:.8,.711250) circle (1.6pt) (axis cs:1.17,.452035) circle (1.6pt);
+\end{axis}
+\end{tikzpicture}

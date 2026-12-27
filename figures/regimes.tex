@@ -1,0 +1,29 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.75cm},returns axis,legend columns=1]
+\nextgroupplot[title={(a) Ordinary slow aging},xlabel={$\Lambda$ (fixed $p=1$)},ylabel={Finite-window return count},
+ xmin=0,xmax=134,ymin=0,ymax=118]
+\addplot[secondary,densely dashed,semithick,domain=0:130,samples=2] {2*x*(4/3)/pi};
+\addlegendentry{Integrated-frequency prediction}
+\addplot[only marks,mark=o,mark size=1.9pt,blue] table[x=Lambda,y=fixed] {figures/data/regimes-strong.dat};
+\addlegendentry{Fixed axes}
+\addplot[only marks,mark=x,mark size=2.1pt,red,semithick] table[x=Lambda,y=turning] {figures/data/regimes-strong.dat};
+\addlegendentry{Turning axes}
+\nextgroupplot[title={(b) Near the first threshold},xlabel={Aging exponent $p$ (fixed $r=0.30$)},ylabel={Total conjugate returns},
+ xmode=log,x dir=reverse,xmin=8e-9,xmax=1.15e-2,xtick={1e-2,1e-4,1e-6,1e-8},
+ ymin=-.16,ymax=4.7,ytick={0,1,2,3,3.69897},yticklabels={0,1,10,100,500}]
+\addplot[blue,densely dashed,semithick] table[x=p,y=height] {figures/data/regimes-bound.dat};
+\addlegendentry{Analytical lower bound}
+\addplot[red,line width=1.1pt] coordinates {(1.15e-2,0) (8e-9,0)};
+\addlegendentry{Turning axes: exact zero}
+\addplot[only marks,mark=o,mark size=1.1pt,blue] table[x=p,y=height] {figures/data/regimes-first.dat};
+\addlegendentry{Fixed axes: computed}
+\coordinate (inset) at (rel axis cs:.12,.95);
+\end{groupplot}
+\begin{axis}[at={(inset)},anchor=north west,scale only axis,width=1.95cm,height=.85cm,
+ x dir=reverse,xmin=.00930,xmax=.01005,ymin=-.25,ymax=1.3,xtick={.01,.0095},xticklabels={.0100,.0095},scaled x ticks=false,
+ ytick={0,1},tick label style={font=\scriptsize},title={Zoom: first return},title style={font=\scriptsize,yshift=-6pt},
+ axis background/.style={fill=white},axis line style={secondary},tick style={secondary,thin},major tick length=1.5pt]
+\addplot[red,semithick] coordinates {(.0093,0) (.01004,0)};
+\addplot[only marks,mark=o,mark size=1.3pt,blue,restrict x to domain=.0093:.01001] table[x=p,y=N] {figures/data/regimes-first.dat};
+\end{axis}
+\end{tikzpicture}

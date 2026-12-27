@@ -1,0 +1,24 @@
+{
+  "title": "Rotation and Returns in an Aging Spring: The sharp 27/64 threshold and a reversal above it",
+  "description": "A mass on a weakening spring may keep returning home, or leave for good. Suppose the spring is stiff in one direction and soft in the other, and slowly turn those directions without changing either stiffness. Can the turning alone prevent every return? For planar springs that weaken as 1/t² with a fixed stiffness ratio, we prove the exact limit. If the spring must weaken in every direction, there is a fastest it can turn, and turning that fast is the best strategy. Over all ratios it raises the no-return threshold from 1/4 to 27/64, attained at a ratio of 9:1. The same ceiling holds for the stretched exponential, measured at its peak, as its aging exponent tends to zero. Above the threshold turning can backfire and produce more returns, while for strong, slowly aging springs it changes the count by at most a logarithmic term. At one special speed, the first return just above the threshold is timed by a clamped elastic beam. The spring turns out to be one example among several.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "aging spring",
+    "matrix oscillation theory",
+    "disconjugacy",
+    "conjugate points",
+    "inverse-square potential",
+    "Hardy inequality"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}
