@@ -1,5 +1,7 @@
 # Rotation and Returns in an Aging Spring
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25677197-blue.svg)](https://doi.org/10.5281/zenodo.25677197) · Originally published 2026-12-27 ([10.5281/zenodo.25677198](https://doi.org/10.5281/zenodo.25677198))
+
 **The sharp 27/64 threshold and a reversal above it**
 
 Tavis Rudd · December 2026 · [PDF](https://tavisrudd.github.io/rotation-and-returns/main.pdf) · [Visual guide (PDF)](https://tavisrudd.github.io/rotation-and-returns/visual_proof/guide.pdf) · [TeX source](main.tex) · [Verification](verification/README.md)
@@ -87,7 +89,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *Rotation and Returns in an Aging Spring*, December 2026.
+Tavis Rudd, *Rotation and Returns in an Aging Spring: The Sharp 27/64 Threshold and a Reversal above It*, 2026. [doi:10.5281/zenodo.25677197](https://doi.org/10.5281/zenodo.25677197)
 
 ## License
 
