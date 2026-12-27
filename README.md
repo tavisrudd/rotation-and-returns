@@ -2,7 +2,7 @@
 
 **The sharp 27/64 threshold and a reversal above it**
 
-Tavis Rudd · December 2026 · [PDF](main.pdf) · [Visual guide (PDF)](https://tavisrudd.github.io/rotation-and-returns/visual_proof/guide.pdf) · [TeX source](main.tex) · [Verification](verification/README.md)
+Tavis Rudd · December 2026 · [PDF](https://tavisrudd.github.io/rotation-and-returns/main.pdf) · [Visual guide (PDF)](https://tavisrudd.github.io/rotation-and-returns/visual_proof/guide.pdf) · [TeX source](main.tex) · [Verification](verification/README.md)
 
 A mass on a weakening spring may keep returning home, or leave for good. Suppose the spring is stiff in one direction and soft in the other, and slowly turn those directions without changing either stiffness. Can the turning alone prevent every return? For planar springs that weaken as 1/t² with a fixed stiffness ratio, we prove the exact limit. If the spring must weaken in every direction, there is a fastest it can turn, and turning that fast is the best strategy. Over all ratios it raises the no-return threshold from 1/4 to 27/64, attained at a ratio of 9:1. The same ceiling holds for the stretched exponential, measured at its peak, as its aging exponent tends to zero. Above the threshold turning can backfire and produce more returns, while for strong, slowly aging springs it changes the count by at most a logarithmic term. At one special speed, the first return just above the threshold is timed by a clamped elastic beam. The spring turns out to be one example among several.
 
@@ -70,7 +70,7 @@ Our theorems concern planar systems with a fixed ratio, and they count conjugate
 
 ## Companion note
 
-[A Poisson Clock for a Linear Oscillator](companion/poisson-clock.pdf) is separate from the paper. It gives an exact random stick-breaking identity for the same kind of equation.
+[A Poisson Clock for a Linear Oscillator](https://tavisrudd.github.io/rotation-and-returns/companion/poisson-clock.pdf) is separate from the paper. It gives an exact random stick-breaking identity for the same kind of equation.
 
 ## Build
 
