@@ -76,7 +76,7 @@ Our theorems concern planar systems with a fixed ratio, and they count conjugate
 
 ## Build
 
-`make check` rebuilds both PDFs in the Nix shell of `flake.nix` and compares them with the tracked copies. `make update` replaces them. `make verify` repeats the checks described in [verification/README.md](verification/README.md).
+`make check` rebuilds both PDFs in the Nix shell of `toolchain/flake.nix` and compares them with the tracked copies. `make update` replaces them. `make verify` repeats the checks described in [verification/README.md](verification/README.md).
 
 ## AI assistance
 
